@@ -1,1 +1,5 @@
 automation_daemon.log
+
+# Logs
+*.log
+automation_daemon.log
