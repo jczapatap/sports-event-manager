@@ -89,13 +89,47 @@ class XUIClient:
     
     def get_streams(self, category_id: Optional[int] = None) -> List[Dict]:
         """Get all streams or filter by category"""
-        response = self._make_request('get_streams')
-        if self._check_response(response):
-            streams = response.get('data', [])
-            if category_id:
-                streams = [s for s in streams if s.get('category_id') == str(category_id)]
-            return streams
-        return []
+        all_streams = []
+        page = 1
+        per_page = 100  # Get 100 at a time
+        
+        while True:
+            # Try with pagination parameters
+            response = self._make_request('get_streams', params={'page': page, 'per_page': per_page})
+            
+            # Handle both list and object responses
+            if isinstance(response, list):
+                streams = response
+            elif self._check_response(response):
+                streams = response.get('data', [])
+            else:
+                # If no pagination, try without parameters
+                if page == 1:
+                    response = self._make_request('get_streams')
+                    if isinstance(response, list):
+                        streams = response
+                    elif self._check_response(response):
+                        streams = response.get('data', [])
+                    else:
+                        break
+                else:
+                    break
+            
+            if not streams:
+                break
+                
+            all_streams.extend(streams)
+            
+            # If we got less than per_page, we've reached the end
+            if len(streams) < per_page:
+                break
+                
+            page += 1
+        
+        if category_id:
+            all_streams = [s for s in all_streams if s.get('category_id') == str(category_id)]
+        
+        return all_streams
     
     def get_stream(self, stream_id: int) -> Optional[Dict]:
         """Get specific stream details"""
@@ -105,31 +139,109 @@ class XUIClient:
         return None
     
     def create_stream(self, name: str, source: str, category_id: int = 1, 
-                     icon: Optional[str] = None, **kwargs) -> Optional[Dict]:
+                     icon: Optional[str] = None, server_id: Optional[int] = None,
+                     bouquet_id: Optional[int] = None, **kwargs) -> Optional[Dict]:
         """
         Create new stream
         
         Args:
             name: Stream display name
-            source: Stream source URL
+            source: Stream source URL (can be string or JSON array string)
             category_id: Category ID
             icon: Icon URL
+            server_id: Server ID to assign stream to
+            bouquet_id: Bouquet ID to add stream to
             **kwargs: Additional stream parameters
             
         Returns:
             Created stream data or None
         """
-        data = {
-            'stream_display_name': name,
-            'stream_source': source,
-            'category_id': category_id,
-        }
+        # Handle category_name if provided
+        if 'category_name' in kwargs:
+            cat_name = kwargs.pop('category_name')
+            cat_id = self.get_category_by_name(cat_name)
+            if cat_id:
+                category_id = cat_id
+                self.logger.info(f"Using category '{cat_name}' (ID: {category_id})")
+        
+        # CRITICAL: XUI expects stream_source[] as PHP array
+        # We need to send it as multiple tuples with same key name
+        
+        # Parse source into list
+        if isinstance(source, str):
+            # Check if it's a JSON string
+            try:
+                import json as json_module
+                source_list = json_module.loads(source)
+                if not isinstance(source_list, list):
+                    source_list = [source_list]
+            except:
+                # Plain string URL
+                source_list = [source]
+        elif isinstance(source, list):
+            source_list = source
+        else:
+            source_list = [str(source)]
+        
+        # Build data as list of tuples for proper PHP array handling
+        # Format: [('key', 'value1'), ('key', 'value2'), ('stream_source[]', 'url1'), ('stream_source[]', 'url2')]
+        data = [
+            ('stream_display_name', name),
+            ('category_id[]', str(category_id)),
+        ]
+        
+        # Add each source URL as separate stream_source[] entry
+        for url in source_list:
+            data.append(('stream_source[]', url))
         
         if icon:
-            data['stream_icon'] = icon
+            data.append(('stream_icon', icon))
+        
+        # XUI On-Demand Server Selection
+        # The panel uses "on_demand" checkbox and server tree selection
+        # When server_id is provided, we need to:
+        # 1. Enable on_demand mode
+        # 2. Send selected servers as array
+        # Server assignment - WORKING (server_tree_data from captured POST)
+        if server_id:
+            import json as json_lib
+            server_ids = server_id if isinstance(server_id, list) else [server_id]
+            
+            # Build jsTree structure
+            tree_data = [{
+                "id": "source",
+                "text": "<strong class='btn btn-success waves-effect waves-light btn-xs'>Online</strong>",
+                "icon": "mdi mdi-play",
+                "li_attr": {"id": "source"},
+                "a_attr": {"href": "#", "id": "source_anchor"},
+                "state": {"loaded": True, "opened": True, "selected": False, "disabled": False},
+                "data": {}, "parent": "#"
+            }]
+            
+            for sid in server_ids:
+                tree_data.append({
+                    "id": str(sid), "text": f"Server {sid}",
+                    "icon": "mdi mdi-server-network",
+                    "li_attr": {"id": str(sid)},
+                    "a_attr": {"href": "#", "id": f"{sid}_anchor"},
+                    "state": {"loaded": True, "opened": True, "selected": True, "disabled": False},
+                    "data": {}, "parent": "source"
+                })
+            
+            data.append(('server_tree_data', json_lib.dumps(tree_data)))
+            for sid in server_ids:
+                data.append(('on_demand[]', str(sid)))
+            
+            self.logger.debug(f"Assigned servers: {server_ids}")
+        
+        if bouquet_id:
+            data.append(('bouquets[]', str(bouquet_id)))
         
         # Add any additional parameters
-        data.update(kwargs)
+        for key, value in kwargs.items():
+            data.append((key, value))
+        
+        self.logger.debug(f"Creating stream with data: {data}")
         
         response = self._make_request('create_stream', method='POST', data=data)
         if self._check_response(response):
@@ -181,12 +293,33 @@ class XUIClient:
             category_type: Filter by type (e.g., 'live', 'movie', 'series')
         """
         response = self._make_request('get_categories')
-        if self._check_response(response):
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            categories = response
+        elif self._check_response(response):
             categories = response.get('data', [])
-            if category_type:
-                categories = [c for c in categories if c.get('category_type') == category_type]
-            return categories
-        return []
+        else:
+            return []
+        
+        if category_type:
+            categories = [c for c in categories if c.get('category_type') == category_type]
+        return categories
+    
+    def get_category_by_name(self, category_name: str):
+        """Get category ID by name (case-insensitive)"""
+        categories = self.get_categories()
+        if not categories:
+            return None
+        
+        category_name_lower = category_name.lower().strip()
+        for category in categories:
+            cat_name = str(category.get('category_name', '')).lower().strip()
+            if cat_name == category_name_lower:
+                return int(category.get('category_id', 0))
+        
+        self.logger.warning(f"Category '{category_name}' not found")
+        return None
     
     def create_category(self, name: str, category_type: str = 'live') -> Optional[Dict]:
         """
@@ -211,7 +344,11 @@ class XUIClient:
     def get_live_connections(self) -> List[Dict]:
         """Get all active live connections"""
         response = self._make_request('live_connections')
-        if self._check_response(response):
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
             return response.get('data', [])
         return []
     
@@ -231,12 +368,18 @@ class XUIClient:
     def get_stream_errors(self, stream_id: Optional[int] = None) -> List[Dict]:
         """Get stream errors/logs"""
         response = self._make_request('stream_errors')
-        if self._check_response(response):
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            errors = response
+        elif self._check_response(response):
             errors = response.get('data', [])
-            if stream_id:
-                errors = [e for e in errors if e.get('stream_id') == str(stream_id)]
-            return errors
-        return []
+        else:
+            return []
+        
+        if stream_id:
+            errors = [e for e in errors if e.get('stream_id') == str(stream_id)]
+        return errors
     
     def watch_stream_output(self, stream_id: int) -> Optional[str]:
         """Get stream output/logs"""
@@ -255,10 +398,34 @@ class XUIClient:
     
     # ==================== USER/LINE MANAGEMENT ====================
     
+    def get_servers(self) -> List[Dict]:
+        """Get all available servers"""
+        response = self._make_request('get_servers')
+        
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
+            return response.get('data', [])
+        return []
+    
+    def get_bouquets(self) -> List[Dict]:
+        """Get all available bouquets"""
+        response = self._make_request('get_bouquets')
+        
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
+            return response.get('data', [])
+        return []
+    
     def get_lines(self) -> List[Dict]:
         """Get all lines/users"""
         response = self._make_request('get_lines')
-        if self._check_response(response):
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
             return response.get('data', [])
         return []
     
@@ -293,7 +460,11 @@ class XUIClient:
     def get_packages(self) -> List[Dict]:
         """Get all packages"""
         response = self._make_request('get_packages')
-        if self._check_response(response):
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
             return response.get('data', [])
         return []
     

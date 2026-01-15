@@ -1,0 +1,1182 @@
+2026-01-13 02:11:11,613 - DailyImporter - INFO - Starting daily import service...
+2026-01-13 02:11:11,614 - DailyImporter - INFO - Scheduling daily import at 06:00
+2026-01-13 02:11:11,614 - DailyImporter - INFO - Running initial import...
+2026-01-13 02:11:11,614 - DailyImporter - INFO - ============================================================
+2026-01-13 02:11:11,614 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-13 02:11:11,614 - DailyImporter - INFO - ============================================================
+2026-01-13 02:11:11,614 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 02:11:11,614 - DailyImporter - INFO - Auto-approve: False
+2026-01-13 02:11:11,614 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 02:11:14,257 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: TUDN MX
+2026-01-13 02:11:14,258 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: TUDN US
+2026-01-13 02:11:14,261 - M3U8Parser - WARNING - Could not extract teams from: 005 USA: NFL Network HD
+2026-01-13 02:11:14,262 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN 1
+2026-01-13 02:11:14,262 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN Pacific
+2026-01-13 02:11:14,263 - M3U8Parser - WARNING - Could not extract teams from: 008 USA: NHL Network HD
+2026-01-13 02:11:14,263 - M3U8Parser - WARNING - Could not extract teams from: 009 USA: ACC Network
+2026-01-13 02:11:14,263 - M3U8Parser - WARNING - Could not extract teams from: 010 LAT: Adrenalina
+2026-01-13 02:11:14,263 - M3U8Parser - WARNING - Could not extract teams from: 012 LAT: AYM
+2026-01-13 02:11:14,263 - M3U8Parser - WARNING - Could not extract teams from: 020 LAT: ESPN HD
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 021 LAT: ESPN 2
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 022 LAT: ESPN 3 HD
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 023 LAT: ESPN Extra
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 025 LAT: ESPN 2 / ESPN 2 - Argentina
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 025 USA: ESPND HD
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 026 USA: ESPN HD
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 027 USA: ESPN 2 HD
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 029 USA: ESPN U
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 039 ES: Formula 1 / DAZN F1 Espana
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 040 USA: Formula 1 / F1 TV
+2026-01-13 02:11:14,264 - M3U8Parser - WARNING - Could not extract teams from: 041 UK: Formula 1 / SKY Sports F1
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 047 LAT: Fox Sports 2 HD
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 048 LAT: Fox Sports 3 / Fox Sports 3
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 049 USA: Fox Sports 1 HD
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 050 USA: Fox Sports 2 HD
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 053 LAT: Golf Latino
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 056 USA: NBC Golf HD
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 060 USA: MLB Network HD
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 061 ES: M Liga Campeones
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 062 USA: NBC Sports / Dan Patrick 8AM a 11AM -Mike Florio 1PM a 3PM -Chris Simms 4PM a 5PM - NBC
+2026-01-13 02:11:14,265 - M3U8Parser - WARNING - Could not extract teams from: 067 USA: Outdoor Channel HD
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 075 USA: The Cowboy Channel
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 075 UK: TNT 1 / TNT 1
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 076 UK: TNT 2 / TNT 2
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 077 UK: TNT 3 / TNT 3
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 078 UK: TNT 4 / TNT 4
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 081 USA: TSN 1 / TSN 1
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 082 USA: TSN 2 / TSN 2
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 083 USA: TSN 3 / TSN 3
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 084 USA: TSN 4 / TSN 4
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 085 USA: TSN 5 / TSN 5
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 086 USA: TVG
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 093 ES: # Vamos
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 101 LAT: Azteca Uno HD
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 101 LAT: Azteca Uno / Azteca Uno Menos 1Hora
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 101 LAT: Azteca Uno -2Hrs
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 102 LAT: Canal 2 HD
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 102 LAT: Estrellas -2 Hrs
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 103 LAT: Imagen HD
+2026-01-13 02:11:14,266 - M3U8Parser - WARNING - Could not extract teams from: 105 LAT: Canal 5 HD
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 107 LAT: Azteca 7 HD
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 107 LAT: Azteca 7 / Azteca 7 Monterrey - Programacion Local
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 109 LAT: NU9VE
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 111 LAT: Telemundo Internacional
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 115 LAT: Unimas
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 117 LAT: Aprende + / Aprende +
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 118 LAT: A+
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 119 LAT: Az Clic
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 120 LAT: AZ Corazon
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 121 LAT: 4 Guadalajara
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 122 LAT: Canal Once
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 124 LAT: Canal 14 / Canal 14 CDMX - Programacion Local
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 126 LAT: Canal 22
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 128 LAT: Canal 33 / Canal 33 Tijuana - Programacion Local
+2026-01-13 02:11:14,267 - M3U8Parser - WARNING - Could not extract teams from: 129 LAT: Canal 44 / Canal 44 Chihuahua - Programacion Local
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 130 LAT: Canal 53 / Canal 53 Monterrey - Programacion Local
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 131 MEX: Canal 66 / Canal 66 - Mexicalli - Programacion Local
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 132 LAT: Estrella TV
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 133 LAT: Mexiquence
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 135 ARG: Canal 26 / Canal 26 - Argentina
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 136 ARG: Telefe
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 139 LAT: Globo
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 140 CHI: Canal 13 / Canal 13 - Chile
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 142 LAT: TV Chile
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 144 LAT: Caracol HD
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 150 ES: La 1 HD
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 151 ES: La 2 HD / La 2 - Espana - Programacion Local
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 152 ES: Antena 3 HD
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 153 ES: Antena 3 Internacional
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 154 ES: Cuatro HD
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 157 ES: A3 Series
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 159 ES: A3 Cine / A3 Cine
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 160 ES: AMC
+2026-01-13 02:11:14,268 - M3U8Parser - WARNING - Could not extract teams from: 161 ES: AXN HD
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 164 ES: Calle 13
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 166 ES: Canal Cocina
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 169 ES: De Casa
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 171 LAT: Galicia TV
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 174 ES: STAR TVE
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 175 ES: TNT HD
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 176 ES: TVE
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 177 ES: Telemadrid
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 178 ES: TV3 / TV3 Catalunya
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 179 KOR: Arirang
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 180 CHIN: CCTV 4 / CCTV 4 China - Mandarin
+2026-01-13 02:11:14,269 - M3U8Parser - WARNING - Could not extract teams from: 182 LAT: DW
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 184 LAT: Rai Italia
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 195 LAT: Wapa
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 212 LAT: Ben 10 / Ben.10.Omniverse.2x10 19:09:17 - 19:31:37
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 213 LAT: Don Gato / Don.Gato.S01E14 - El Cheque Bravo 19:09:17 - 19:34:50
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 214 LAT: EL Chavo / El.Chavo.del.8.S01E126 La Caja De Madera 19:09:44 - 19:32:46
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 215 LAT: Flinstone Kids / Flinstones.Kids.S03E07.Azucar Y Espias 19:09:17 - 19:32:35
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 216 LAT: Looney Tunes / 1x26.(MM) One Froggy Evening 19:09:17 - 19:16:10
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 217 LAT: My Little Pony / 1x19 A Dog And Pony Show 19:09:17 - 19:31:20
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 218 LAT: Pantera Rosa / 1x028.Pink Of The Litter 19:09:43 - 19:15:35
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 219 LAT: Paw Patrol / 2x03 Los Cachorros Salvan A Jake 19:09:17 - 19:32:24
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 220 LAT: Peppa Pig / 4x07 La Computadora Del Abuelo - El Faro Del Abuelo Conejo 19:09:17 - 19:19:07
+2026-01-13 02:11:14,270 - M3U8Parser - WARNING - Could not extract teams from: 221 LAT: Picapiedra / 2x22 Operation Barney 19:09:17 - 19:34:24
+2026-01-13 02:11:14,271 - M3U8Parser - WARNING - Could not extract teams from: 222 LAT: Simpsons 1 / 9x15 La U?ltima Tentacio?n De Krusty 19:09:44 - 19:32:27
+2026-01-13 02:11:14,271 - M3U8Parser - WARNING - Could not extract teams from: 223 LAT: Simpsons 2 / 13x09  Mandibula Bien Cerrada 19:09:44 - 19:32:13
+2026-01-13 02:11:14,271 - M3U8Parser - WARNING - Could not extract teams from: 224 LAT: Simpsons 3 / 30x13 Bailo Tan Gordo Como Puedo 19:09:17 - 19:30:56
+2026-01-13 02:11:14,271 - M3U8Parser - WARNING - Could not extract teams from: 235 LAT: Baby TV
+2026-01-13 02:11:14,271 - M3U8Parser - WARNING - Could not extract teams from: 237 LAT: Bitme
+2026-01-13 02:11:14,271 - M3U8Parser - WARNING - Could not extract teams from: 238 LAT: Cartoon Network
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 244 LAT: Duck TV / Duck TV Infantil 24x7
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 247 LAT: Nick
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 248 LAT: Nick Jr
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 250 LAT: Plim / Plim Infantil 24x7
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 251 LAT: Tooncast
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 294 LAT: A&E HD
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 296 LAT: AMC
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 297 LAT: Animal Planet HD
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 298 LAT: AXN HD
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 311 LAT: El Gourmet HD
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 312 LAT: Europa Europa
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 313 LAT: Film & Arts
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 315 LAT: FX HD
+2026-01-13 02:11:14,272 - M3U8Parser - WARNING - Could not extract teams from: 318 LAT: Hola TV
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 319 LAT: Home and Health HD
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 320 LAT: H2 / History Channel 2 - Latinoamerica
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 323 LAT: Lifetime
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 326 LAT: Nat Geo HD
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 327 LAT: Nat Geo Mundo
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 330 LAT: Sony
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 331 LAT: Space HD
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 333 LAT: TCM
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 334 LAT: TLC HD
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 336 LAT: TNT
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 340 LAT: Unicable HD
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 341 LAT: USA
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 342 LAT: Warner HD
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 343 LAT: Wobi
+2026-01-13 02:11:14,273 - M3U8Parser - WARNING - Could not extract teams from: 348 LAT: La Ninera / 3x27 Un Cachorro En Paris 19:09:17 - 19:32:31
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 387 LAT: ADN 40
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 388 LAT: Bloomberg
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 390 LAT: El Heraldo
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 394 LAT: France 24 / France 24 - Noticias
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 395 LAT: Mega Noticias
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 399 LAT: Teleformula
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 400 LAT: Bandamax
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 501 LAT: AZ Cinema
+2026-01-13 02:11:14,274 - M3U8Parser - WARNING - Could not extract teams from: 502 LAT: Cindie / Cindie TV Peliculas 24x7
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 503 LAT: Cinecanal HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 504 LAT: Cinemax HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 505 LAT: De Pelicula HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 506 LAT: De Pelicula Plus
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 508 LAT: Golden
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 509 LAT: Golden Edge HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 511 LAT: Golden Premiere
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 512 LAT: Golden Premiere 2
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 513 LAT: HBO HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 514 LAT: HBO 2 HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 515 LAT: HBO Family HD
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 516 LAT: HBO Latino
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 517 LAT: HBO Mundi
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 519 LAT: HBO Pop
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 521 LAT: HBO Xtreme
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 000 LAT: Halloween 1 / Blade.(1998) 19:09:44 - 21:10:01
+2026-01-13 02:11:14,275 - M3U8Parser - WARNING - Could not extract teams from: 000 LAT: Halloween 2 / Halloween.(1978) 19:09:44 - 20:40:40
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 000 LAT: Halloween Simpsons / 4x05 Especial Simpson De Noche De Brujas Iii 19:09:44 - 19:32:40
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 523 LAT: Star Channel
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 530 USA: HBO HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 531 USA: HBO Comedy HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 533 USA: Showtime HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 535 USA: Showtime Next
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 600 USA: AMC HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 601 USA: A&E HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 602 USA: Animal Planet HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 603 USA: BBC America
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 604 USA: BET
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 605 USA: BET Her
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 606 USA: CMT
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 607 USA: Comedy Central HD
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 610 USA: Cooking Channel
+2026-01-13 02:11:14,276 - M3U8Parser - WARNING - Could not extract teams from: 616 USA: DIY HD
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 617 USA: Dog TV
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 618 USA: E!
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 619 USA: Food Network HD
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 620 USA: Free Form
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 622 USA: FX HD
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 622 USA: FXM Retro
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 623 USA: FXX
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 624 USA: GSN
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 625 USA: HGTV
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 629 USA: Lifetime HD
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 630 USA: Logo
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 631 USA: LMN
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 633 USA: NatGeo HD
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 634 USA: Nat Geo Wild HD
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 635 USA: OWN
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 636 USA: Oxygen
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 637 USA: Paramount
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 639 USA: Pop
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 640 USA: Sundance
+2026-01-13 02:11:14,277 - M3U8Parser - WARNING - Could not extract teams from: 641 USA: SYFY HD
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 644 USA: TLC
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 645 USA: TNT HD
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 647 USA: TRU TV
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 648 USA: USA HD
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 649 USA: WE
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 651 USA: Boomerang
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 655 USA: Nick
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 656 USA: Nick Jr
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 657 USA: Nick Toons
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 663 USA: MTV 2
+2026-01-13 02:11:14,278 - M3U8Parser - WARNING - Could not extract teams from: 666 USA: NOW / NOW 70s
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 667 USA: NOW / NOW 80s
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 668 USA: NOW / NOW 90s
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 669 USA: VH1
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 670 USA: Aljazera
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 672 USA: Bloomberg
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 673 USA: CNN HD
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 673 USA: CNN International
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 674 USA: CNBC HD
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 676 USA: MSNBC HD
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 679 USA: Hallmark
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 680 USA: Hallmark Drama
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 682 UK: BBC 1 / BBC 1 UK
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 686 USA: ABC NY
+2026-01-13 02:11:14,279 - M3U8Parser - WARNING - Could not extract teams from: 688 USA: FOX NY
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 689 USA: NBC NY
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 690 USA: MY 9 / MY 9 - WWOR - New York
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 691 USA: WPIX
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 693 USA: ABC LA
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 695 USA: FOX LA
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 696 USA: NBC LA
+2026-01-13 02:11:14,280 - M3U8Parser - WARNING - Could not extract teams from: 697 USA: KTLA
+2026-01-13 02:11:14,280 - M3U8Parser - INFO - Parsed 233 events from playlist
+2026-01-13 02:11:14,288 - M3U8Importer - INFO - Imported: Liga Femenil vs Toluca vs Atlas
+2026-01-13 02:11:14,293 - M3U8Importer - INFO - Imported: Liga Femenil vs Mazatlan vs Santos
+2026-01-13 02:11:14,297 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 02:11:14,301 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 02:11:14,306 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 02:11:14,311 - M3U8Importer - INFO - Imported: Aguila vs Mexicalli en Charros Jalisco
+2026-01-13 02:11:14,315 - M3U8Importer - INFO - Imported: Algodonero vs Guasave en Tomateros Culiacan
+2026-01-13 02:11:14,320 - M3U8Importer - INFO - Imported: NBA T vs HD
+2026-01-13 02:11:14,325 - M3U8Importer - INFO - Imported: JAZZ vs CAVALIERS
+2026-01-13 02:11:14,331 - M3U8Importer - INFO - Imported: CELTICS vs PACERS
+2026-01-13 02:11:14,336 - M3U8Importer - INFO - Imported: NETS vs MAVERICKS
+2026-01-13 02:11:14,341 - M3U8Importer - INFO - Imported: LAKERS vs KINGS
+2026-01-13 02:11:14,345 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 02:11:14,350 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 02:11:14,356 - M3U8Importer - INFO - Imported: TAMPA BAY vs PHILADELPHIA
+2026-01-13 02:11:14,361 - M3U8Importer - INFO - Imported: SEATTLE vs NY RANGERS
+2026-01-13 02:11:14,365 - M3U8Importer - INFO - Imported: CAROLINA vs DETROIT
+2026-01-13 02:11:14,370 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 02:11:14,375 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 02:11:14,381 - M3U8Importer - INFO - Imported: EDMONTON vs CHICAGO
+2026-01-13 02:11:14,387 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 02:11:14,391 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 02:11:14,395 - M3U8Importer - INFO - Imported: DALLAS vs LA KINGS
+2026-01-13 02:11:14,399 - M3U8Importer - INFO - Imported: ATT vs ATT Pittsburgh
+2026-01-13 02:11:14,403 - M3U8Importer - INFO - Imported: Azteca vs Azteca Deportes
+2026-01-13 02:11:14,407 - M3U8Importer - INFO - Imported: beIN Sports N vs beIN Sports N
+2026-01-13 02:11:14,412 - M3U8Importer - INFO - Imported: beIN Sports US vs beIN Sports US
+2026-01-13 02:11:14,417 - M3U8Importer - INFO - Imported: beIN Sports vs beIN Sports Xtra
+2026-01-13 02:11:14,422 - M3U8Importer - INFO - Imported: CBS vs Golazo
+2026-01-13 02:11:14,426 - M3U8Importer - INFO - Imported: CB vs Sports Net
+2026-01-13 02:11:14,435 - M3U8Importer - INFO - Imported: Claro vs Claro Sports
+2026-01-13 02:11:14,439 - M3U8Importer - INFO - Imported: Directv vs Directv Sports
+2026-01-13 02:11:14,443 - M3U8Importer - INFO - Imported: ESPN vs ESPN Premium Argentina
+2026-01-13 02:11:14,449 - M3U8Importer - INFO - Imported: ESPN SEC vs SEC ESPN
+2026-01-13 02:11:14,454 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Cincinnati
+2026-01-13 02:11:14,460 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Florida
+2026-01-13 02:11:14,465 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Georgia
+2026-01-13 02:11:14,472 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Mid West
+2026-01-13 02:11:14,477 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Oklahoma
+2026-01-13 02:11:14,483 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel South
+2026-01-13 02:11:14,488 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Sun
+2026-01-13 02:11:14,494 - M3U8Importer - INFO - Imported: Fanduel vs Fanduel Wisconsin
+2026-01-13 02:11:14,501 - M3U8Importer - INFO - Imported: FIBA vs FIBA
+2026-01-13 02:11:14,505 - M3U8Importer - INFO - Imported: FOX vs FOX One
+2026-01-13 02:11:14,510 - M3U8Importer - INFO - Imported: Fox Deporte vs HD
+2026-01-13 02:11:14,516 - M3U8Importer - INFO - Imported: Fox Premium vs Fox Premium
+2026-01-13 02:11:14,520 - M3U8Importer - INFO - Imported: Fox vs occer
+2026-01-13 02:11:14,526 - M3U8Importer - INFO - Imported: Fox vs ports
+2026-01-13 02:11:14,530 - M3U8Importer - INFO - Imported: Fuel TV vs Fuel TV
+2026-01-13 02:11:14,536 - M3U8Importer - INFO - Imported: GOL vs Gol Clasicos
+2026-01-13 02:11:14,542 - M3U8Importer - INFO - Imported: Golf vs Movistar Golf
+2026-01-13 02:11:14,547 - M3U8Importer - INFO - Imported: Golf Sky vs Sky Sports Golf
+2026-01-13 02:11:14,553 - M3U8Importer - INFO - Imported: Hi Sports vs Hi Sports
+2026-01-13 02:11:14,557 - M3U8Importer - INFO - Imported: ITV vs ITV Deportes
+2026-01-13 02:11:14,562 - M3U8Importer - INFO - Imported: LAS vs Latin America Sports
+2026-01-13 02:11:14,567 - M3U8Importer - INFO - Imported: NBCS Bay Area vs NBCS Bay Area
+2026-01-13 02:11:14,573 - M3U8Importer - INFO - Imported: NBCS California vs NBCS California
+2026-01-13 02:11:14,578 - M3U8Importer - INFO - Imported: NESN vs NESN Boston
+2026-01-13 02:11:14,578 - M3U8Importer - INFO - Skipping duplicate: ONE Soccer vs ONE Soccer
+2026-01-13 02:11:14,583 - M3U8Importer - INFO - Imported: Red Bull TV vs Red Bull TV
+2026-01-13 02:11:14,588 - M3U8Importer - INFO - Imported: SKY vs Bundesliga
+2026-01-13 02:11:14,593 - M3U8Importer - INFO - Imported: SKY vs SKY La Liga
+2026-01-13 02:11:14,597 - M3U8Importer - INFO - Imported: SKY vs SKY ME
+2026-01-13 02:11:14,602 - M3U8Importer - INFO - Imported: Sport vs man
+2026-01-13 02:11:14,607 - M3U8Importer - INFO - Imported: SN West vs SportsNet West
+2026-01-13 02:11:14,612 - M3U8Importer - INFO - Imported: SportsNet vs Spectrum Dodgers
+2026-01-13 02:11:14,617 - M3U8Importer - INFO - Imported: Tennis Sky vs SKY Sports Tennis
+2026-01-13 02:11:14,622 - M3U8Importer - INFO - Imported: Tenni vs Channel
+2026-01-13 02:11:14,626 - M3U8Importer - INFO - Imported: TorOle vs TorOle
+2026-01-13 02:11:14,631 - M3U8Importer - INFO - Imported: Toros vs One Toro
+2026-01-13 02:11:14,635 - M3U8Importer - INFO - Imported: TVG vs Fanduel Racing
+2026-01-13 02:11:14,639 - M3U8Importer - INFO - Imported: Tyc vs ports Arg
+2026-01-13 02:11:14,644 - M3U8Importer - INFO - Imported: Win Sports vs Win Sports
+2026-01-13 02:11:14,649 - M3U8Importer - INFO - Imported: World vs World Fishing Network
+2026-01-13 02:11:14,655 - M3U8Importer - INFO - Imported: WWB vs WWB Beisbol Latino
+2026-01-13 02:11:14,662 - M3U8Importer - INFO - Imported: WWE vs WWE Network
+2026-01-13 02:11:14,667 - M3U8Importer - INFO - Imported: Estrellas vs Estrellas
+2026-01-13 02:11:14,673 - M3U8Importer - INFO - Imported: Tele vs isa Monterrey
+2026-01-13 02:11:14,679 - M3U8Importer - INFO - Imported: Multimedios vs Multimedios Monterrey
+2026-01-13 02:11:14,684 - M3U8Importer - INFO - Imported: Multimedio vs Plus
+2026-01-13 02:11:14,688 - M3U8Importer - INFO - Imported: Galavision vs Galavision Las Vegas
+2026-01-13 02:11:14,693 - M3U8Importer - INFO - Imported: Gala vs ision
+2026-01-13 02:11:14,699 - M3U8Importer - INFO - Imported: Telemundo La vs Vegas
+2026-01-13 02:11:14,704 - M3U8Importer - INFO - Imported: Uni vs ision HD
+2026-01-13 02:11:14,709 - M3U8Importer - INFO - Imported: Uni vs ision LA
+2026-01-13 02:11:14,714 - M3U8Importer - INFO - Imported: Unimas NY vs Unimas NY
+2026-01-13 02:11:14,719 - M3U8Importer - INFO - Imported: NBC Uni vs erso
+2026-01-13 02:11:14,724 - M3U8Importer - INFO - Imported: Aprende vs Aprende
+2026-01-13 02:11:14,729 - M3U8Importer - INFO - Imported: Nue vs o Leon
+2026-01-13 02:11:14,733 - M3U8Importer - INFO - Imported: El Nueve vs El Nueve
+2026-01-13 02:11:14,738 - M3U8Importer - INFO - Imported: Telemax vs Telemax
+2026-01-13 02:11:14,742 - M3U8Importer - INFO - Imported: NET TV vs NET TV
+2026-01-13 02:11:14,746 - M3U8Importer - INFO - Imported: Chilevision vs Chilevision
+2026-01-13 02:11:14,751 - M3U8Importer - INFO - Imported: Caracol vs Caracol Internacional
+2026-01-13 02:11:14,755 - M3U8Importer - INFO - Imported: RCN NT vs RCN NT
+2026-01-13 02:11:14,760 - M3U8Importer - INFO - Imported: RCN vs RCN
+2026-01-13 02:11:14,764 - M3U8Importer - INFO - Imported: Co vs ta Rica
+2026-01-13 02:11:14,769 - M3U8Importer - INFO - Imported: Co vs ta Rica
+2026-01-13 02:11:14,775 - M3U8Importer - INFO - Imported: FUTV vs FUTV Deportes
+2026-01-13 02:11:14,779 - M3U8Importer - INFO - Imported: La vs exta HD
+2026-01-13 02:11:14,783 - M3U8Importer - INFO - Imported: Serie vs Internacional
+2026-01-13 02:11:14,788 - M3U8Importer - INFO - Imported: Break vs Break
+2026-01-13 02:11:14,792 - M3U8Importer - INFO - Imported: Buen Viaje vs Buen Viaje
+2026-01-13 02:11:14,797 - M3U8Importer - INFO - Imported: Canal Andalucia vs Canal Andalucia
+2026-01-13 02:11:14,801 - M3U8Importer - INFO - Imported: Cine vs Cine Espanol
+2026-01-13 02:11:14,805 - M3U8Importer - INFO - Imported: Canal E vs trenos
+2026-01-13 02:11:14,809 - M3U8Importer - INFO - Imported: Di vs inity
+2026-01-13 02:11:14,813 - M3U8Importer - INFO - Imported: Hi vs toria
+2026-01-13 02:11:14,819 - M3U8Importer - INFO - Imported: No vs a HD
+2026-01-13 02:11:14,824 - M3U8Importer - INFO - Imported: CGTN vs CGTN en Espanol
+2026-01-13 02:11:14,829 - M3U8Importer - INFO - Imported: NHK vs NHK
+2026-01-13 02:11:14,834 - M3U8Importer - INFO - Imported: Rai vs Rai World Premium
+2026-01-13 02:11:14,839 - M3U8Importer - INFO - Imported: America TV vs America TV
+2026-01-13 02:11:14,846 - M3U8Importer - INFO - Imported: ATV vs ATV Peru
+2026-01-13 02:11:14,851 - M3U8Importer - INFO - Imported: Latina vs Latina
+2026-01-13 02:11:14,856 - M3U8Importer - INFO - Imported: Latina vs Latina Clasicos
+2026-01-13 02:11:14,860 - M3U8Importer - INFO - Imported: TV Peru vs TV Peru
+2026-01-13 02:11:14,865 - M3U8Importer - INFO - Imported: Mega TV vs Mega TV
+2026-01-13 02:11:14,871 - M3U8Importer - INFO - Imported: Telemundo PR vs Telemundo Puerto Rico
+2026-01-13 02:11:14,879 - M3U8Importer - INFO - Imported: Univision PR vs Univision Puerto Rico
+2026-01-13 02:11:14,885 - M3U8Importer - INFO - Imported: Deporte vs Puerto Rico
+2026-01-13 02:11:14,891 - M3U8Importer - INFO - Imported: WIPR vs WIPR
+2026-01-13 02:11:14,898 - M3U8Importer - INFO - Imported: Bob Sponja vs Bob Sponja
+2026-01-13 02:11:14,902 - M3U8Importer - INFO - Imported: Candy Candy vs Candy Candy
+2026-01-13 02:11:14,906 - M3U8Importer - INFO - Imported: Caballeros vs Caballeros Zodiaco
+2026-01-13 02:11:14,911 - M3U8Importer - INFO - Imported: Chapulin Colorado vs Chapulin Colorado
+2026-01-13 02:11:14,918 - M3U8Importer - INFO - Imported: Dragon vs Dragon Ball Z
+2026-01-13 02:11:14,924 - M3U8Importer - INFO - Imported: Pokemon vs Pokemon
+2026-01-13 02:11:14,929 - M3U8Importer - INFO - Imported: Super vs SuperCampeones
+2026-01-13 02:11:14,934 - M3U8Importer - INFO - Imported: SuperSonicos vs SuperSonicos
+2026-01-13 02:11:14,939 - M3U8Importer - INFO - Imported: Tom y Jerry vs Tom y Jerry
+2026-01-13 02:11:14,944 - M3U8Importer - INFO - Imported: Baby First vs Baby First Latino
+2026-01-13 02:11:14,948 - M3U8Importer - INFO - Imported: Cartoonito vs Cartoonito
+2026-01-13 02:11:14,953 - M3U8Importer - INFO - Imported: Di vs covery Kids
+2026-01-13 02:11:14,958 - M3U8Importer - INFO - Imported: Di vs ney Channel
+2026-01-13 02:11:14,964 - M3U8Importer - INFO - Imported: Di vs ney Jr
+2026-01-13 02:11:14,970 - M3U8Importer - INFO - Imported: Dreamworks vs Dreamworks Latino
+2026-01-13 02:11:14,974 - M3U8Importer - INFO - Imported: Kidoo vs Kidoo
+2026-01-13 02:11:14,979 - M3U8Importer - INFO - Imported: MoonBug vs MoonBug
+2026-01-13 02:11:14,983 - M3U8Importer - INFO - Imported: Once vs Once Ninos y Ninas
+2026-01-13 02:11:14,987 - M3U8Importer - INFO - Imported: Adult Swim vs Adult Swim
+2026-01-13 02:11:14,991 - M3U8Importer - INFO - Imported: AMC vs AMC Series
+2026-01-13 02:11:14,996 - M3U8Importer - INFO - Imported: Comedy Central vs Comedy Central Mexico
+2026-01-13 02:11:15,001 - M3U8Importer - INFO - Imported: Curiosity vs Curiosity
+2026-01-13 02:11:15,006 - M3U8Importer - INFO - Imported: Di vs covery Channel
+2026-01-13 02:11:15,011 - M3U8Importer - INFO - Imported: Di vs covery en Espanol
+2026-01-13 02:11:15,015 - M3U8Importer - INFO - Imported: Di vs covery Familia US
+2026-01-13 02:11:15,020 - M3U8Importer - INFO - Imported: Di vs covery Science HD
+2026-01-13 02:11:15,026 - M3U8Importer - INFO - Imported: Di vs covery Theater HD
+2026-01-13 02:11:15,031 - M3U8Importer - INFO - Imported: Di vs covery Turbo HD
+2026-01-13 02:11:15,038 - M3U8Importer - INFO - Imported: Di vs covery World
+2026-01-13 02:11:15,043 - M3U8Importer - INFO - Imported: Di vs trito Comedia
+2026-01-13 02:11:15,047 - M3U8Importer - INFO - Imported: E Entertainment Tele vs ision
+2026-01-13 02:11:15,053 - M3U8Importer - INFO - Imported: Food Network vs Food Network Latino
+2026-01-13 02:11:15,058 - M3U8Importer - INFO - Imported: HGTV vs HGTV Latino
+2026-01-13 02:11:15,063 - M3U8Importer - INFO - Imported: Hi vs tory Channel HD
+2026-01-13 02:11:15,069 - M3U8Importer - INFO - Imported: Inti TV vs Sanacion
+2026-01-13 02:11:15,073 - M3U8Importer - INFO - Imported: In vs estigation Discovery HD
+2026-01-13 02:11:15,078 - M3U8Importer - INFO - Imported: Love Nature vs Love Nature
+2026-01-13 02:11:15,082 - M3U8Importer - INFO - Imported: Mausan TV vs Mausan TV
+2026-01-13 02:11:15,086 - M3U8Importer - INFO - Imported: Pa vs iones
+2026-01-13 02:11:15,090 - M3U8Importer - INFO - Imported: ShowBussines vs ShowBussines
+2026-01-13 02:11:15,094 - M3U8Importer - INFO - Imported: Studio Uni vs ersal
+2026-01-13 02:11:15,099 - M3U8Importer - INFO - Imported: TL No vs elas
+2026-01-13 02:11:15,103 - M3U8Importer - INFO - Imported: TNT Novelas vs TNT Novelas
+2026-01-13 02:11:15,106 - M3U8Importer - INFO - Imported: TNT vs eries
+2026-01-13 02:11:15,110 - M3U8Importer - INFO - Imported: Travel XP vs Travel XP Platino
+2026-01-13 02:11:15,115 - M3U8Importer - INFO - Imported: Hombres Y Medio vs Two And Half Men
+2026-01-13 02:11:15,119 - M3U8Importer - INFO - Imported: ALF vs ALF
+2026-01-13 02:11:15,123 - M3U8Importer - INFO - Imported: Kanal Drama vs Novelas Turkas
+2026-01-13 02:11:15,127 - M3U8Importer - INFO - Imported: Malcolm vs Malcolm el de Enmedio
+2026-01-13 02:11:15,132 - M3U8Importer - INFO - Imported: Hora vs News
+2026-01-13 02:11:15,137 - M3U8Importer - INFO - Imported: CNN en E vs panol
+2026-01-13 02:11:15,142 - M3U8Importer - INFO - Imported: Euro News vs Euro News
+2026-01-13 02:11:15,147 - M3U8Importer - INFO - Imported: Excel vs ior TV
+2026-01-13 02:11:15,152 - M3U8Importer - INFO - Imported: Foro T vs HD
+2026-01-13 02:11:15,159 - M3U8Importer - INFO - Imported: Milenio T vs HD
+2026-01-13 02:11:15,164 - M3U8Importer - INFO - Imported: Rai News vs Rai News
+2026-01-13 02:11:15,169 - M3U8Importer - INFO - Imported: RT vs RT Noticias en Espanol
+2026-01-13 02:11:15,173 - M3U8Importer - INFO - Imported: NOW Rock vs NOW Rock
+2026-01-13 02:11:15,177 - M3U8Importer - INFO - Imported: Telehit Musica vs Telehit Musica
+2026-01-13 02:11:15,181 - M3U8Importer - INFO - Imported: Telehit Musica vs Telehit Musica Plus
+2026-01-13 02:11:15,185 - M3U8Importer - INFO - Imported: Tele Ritmo vs Tele Ritmo
+2026-01-13 02:11:15,190 - M3U8Importer - INFO - Imported: Chronicle vs Of Narnia
+2026-01-13 02:11:15,195 - M3U8Importer - INFO - Imported: Claro vs Claro Cinema
+2026-01-13 02:11:15,199 - M3U8Importer - INFO - Imported: DHE vs DHE
+2026-01-13 02:11:15,204 - M3U8Importer - INFO - Imported: Golden Plu vs HD
+2026-01-13 02:11:15,208 - M3U8Importer - INFO - Imported: HBO Plu vs HD
+2026-01-13 02:11:15,214 - M3U8Importer - INFO - Imported: HBO vs ignature HD
+2026-01-13 02:11:15,218 - M3U8Importer - INFO - Imported: PopCorn vs PopCorn Central
+2026-01-13 02:11:15,222 - M3U8Importer - INFO - Imported: Sony Movies vs Sony Movies en Espanol
+2026-01-13 02:11:15,226 - M3U8Importer - INFO - Imported: Uni vs ersal TV
+2026-01-13 02:11:15,230 - M3U8Importer - INFO - Imported: Universal Cinema vs Universal Cinema
+2026-01-13 02:11:15,236 - M3U8Importer - INFO - Imported: Universal Comedy vs Universal Comedy
+2026-01-13 02:11:15,241 - M3U8Importer - INFO - Imported: Universal Crime vs Universal Crime
+2026-01-13 02:11:15,246 - M3U8Importer - INFO - Imported: Universal Premiere vs Universal Premiere
+2026-01-13 02:11:15,250 - M3U8Importer - INFO - Imported: Universal Reality vs Universal Reality
+2026-01-13 02:11:15,254 - M3U8Importer - INFO - Imported: HBO vs ignature HD
+2026-01-13 02:11:15,259 - M3U8Importer - INFO - Imported: CBC vs CBC
+2026-01-13 02:11:15,263 - M3U8Importer - INFO - Imported: Global vs Global
+2026-01-13 02:11:15,268 - M3U8Importer - INFO - Imported: Bra vs o HD
+2026-01-13 02:11:15,273 - M3U8Importer - INFO - Imported: Comet TV vs Comet TV
+2026-01-13 02:11:15,277 - M3U8Importer - INFO - Imported: Cozi TV vs Cozi TV
+2026-01-13 02:11:15,280 - M3U8Importer - INFO - Imported: Di vs covery HD
+2026-01-13 02:11:15,284 - M3U8Importer - INFO - Imported: Di vs covery Family
+2026-01-13 02:11:15,289 - M3U8Importer - INFO - Imported: Di vs covery Life
+2026-01-13 02:11:15,293 - M3U8Importer - INFO - Imported: Di vs covery Science
+2026-01-13 02:11:15,296 - M3U8Importer - INFO - Imported: Discovery vs Discovery Turbo
+2026-01-13 02:11:15,301 - M3U8Importer - INFO - Imported: Fuse vs Fuse
+2026-01-13 02:11:15,306 - M3U8Importer - INFO - Imported: Hi vs tory HD
+2026-01-13 02:11:15,311 - M3U8Importer - INFO - Imported: ID In vs estigation Discovery HD
+2026-01-13 02:11:15,316 - M3U8Importer - INFO - Imported: ION vs ION
+2026-01-13 02:11:15,321 - M3U8Importer - INFO - Imported: Love Nature vs Love Nature
+2026-01-13 02:11:15,326 - M3U8Importer - INFO - Imported: ME TV vs ME TV
+2026-01-13 02:11:15,330 - M3U8Importer - INFO - Imported: Taste Made vs Taste Made
+2026-01-13 02:11:15,335 - M3U8Importer - INFO - Imported: TB vs HD
+2026-01-13 02:11:15,340 - M3U8Importer - INFO - Imported: Tra vs el Channel
+2026-01-13 02:11:15,346 - M3U8Importer - INFO - Imported: Di vs ney Channel
+2026-01-13 02:11:15,351 - M3U8Importer - INFO - Imported: Di vs ney Jr
+2026-01-13 02:11:15,355 - M3U8Importer - INFO - Imported: Di vs ney XD
+2026-01-13 02:11:15,360 - M3U8Importer - INFO - Imported: PBS Kids vs PBS Kids
+2026-01-13 02:11:15,365 - M3U8Importer - INFO - Imported: BET Jams vs BET Jams
+2026-01-13 02:11:15,370 - M3U8Importer - INFO - Imported: MT vs HD
+2026-01-13 02:11:15,374 - M3U8Importer - INFO - Imported: MT vs Classic
+2026-01-13 02:11:15,379 - M3U8Importer - INFO - Imported: MTV U vs MTV University
+2026-01-13 02:11:15,382 - M3U8Importer - INFO - Imported: BBC World New vs HD
+2026-01-13 02:11:15,387 - M3U8Importer - INFO - Imported: Fox New vs Channel
+2026-01-13 02:11:15,391 - M3U8Importer - INFO - Imported: RT vs RT News English
+2026-01-13 02:11:15,396 - M3U8Importer - INFO - Imported: The Weather vs The Weather Channel
+2026-01-13 02:11:15,400 - M3U8Importer - INFO - Imported: Hallmark Mo vs ies HD
+2026-01-13 02:11:15,405 - M3U8Importer - INFO - Imported: WGN vs WGN Chicago
+2026-01-13 02:11:15,410 - M3U8Importer - INFO - Imported: CB vs NY
+2026-01-13 02:11:15,410 - M3U8Importer - INFO - Skipping duplicate: CB vs LA
+2026-01-13 02:11:15,410 - M3U8Importer - INFO - Import complete: 231 imported, 2 duplicates, 0 errors
+2026-01-13 02:11:15,410 - DailyImporter - INFO - Import completed:
+2026-01-13 02:11:15,410 - DailyImporter - INFO -   Parsed:     233
+2026-01-13 02:11:15,410 - DailyImporter - INFO -   Imported:   231
+2026-01-13 02:11:15,410 - DailyImporter - INFO -   Duplicates: 2
+2026-01-13 02:11:15,410 - DailyImporter - INFO -   Errors:     0
+2026-01-13 02:11:15,410 - DailyImporter - INFO -   Event IDs: [1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266674, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675, 1768266675]
+2026-01-13 02:11:15,410 - DailyImporter - INFO - Service started. Running schedule...
+2026-01-13 02:28:53,922 - DailyImporter - INFO - Received signal 15, shutting down...
+2026-01-13 02:29:15,415 - DailyImporter - INFO - Service stopped
+2026-01-13 02:29:15,606 - DailyImporter - INFO - Starting daily import service...
+2026-01-13 02:29:15,606 - DailyImporter - INFO - Scheduling daily import at 06:00
+2026-01-13 02:29:15,606 - DailyImporter - INFO - Running initial import...
+2026-01-13 02:29:15,606 - DailyImporter - INFO - ============================================================
+2026-01-13 02:29:15,606 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-13 02:29:15,606 - DailyImporter - INFO - ============================================================
+2026-01-13 02:29:15,606 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 02:29:15,607 - DailyImporter - INFO - Auto-approve: False
+2026-01-13 02:29:15,607 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 02:29:23,238 - M3U8Parser - INFO - ✓ Parsed event: Liga Femenil vs Toluca vs Atlas (Sports)
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: Liga Femenil vs Mazatlan vs Santos (Sports)
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: Aguila vs Mexicalli en Charros Jalisco (Sports)
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: Algodonero vs Guasave en Tomateros Culiacan (Sports)
+2026-01-13 02:29:23,239 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-13 02:29:23,239 - M3U8Parser - INFO - ✓ Parsed event: JAZZ vs CAVALIERS (NBA)
+2026-01-13 02:29:23,240 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN 1
+2026-01-13 02:29:23,240 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN Pacific
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: CELTICS vs PACERS (NBA)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: NETS vs MAVERICKS (NBA)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: LAKERS vs KINGS (NBA)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PHILADELPHIA (NHL)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: SEATTLE vs NY RANGERS (NHL)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: CAROLINA vs DETROIT (NHL)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 02:29:23,240 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs CHICAGO (NBA)
+2026-01-13 02:29:23,241 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 02:29:23,241 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 02:29:23,241 - M3U8Parser - INFO - ✓ Parsed event: DALLAS vs LA KINGS (NHL)
+2026-01-13 02:29:23,241 - M3U8Parser - INFO - ✓ Parsed event: Fox vs occer (Soccer)
+2026-01-13 02:29:23,242 - M3U8Parser - INFO - ✓ Parsed event: ONE Soccer vs ONE Soccer (Soccer)
+2026-01-13 02:29:23,242 - M3U8Parser - INFO - ✓ Parsed event: Tennis Sky vs SKY Sports Tennis (Tennis)
+2026-01-13 02:29:23,242 - M3U8Parser - INFO - ✓ Parsed event: Tenni vs Channel (Tennis)
+2026-01-13 02:29:23,242 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-13 02:29:23,245 - M3U8Parser - INFO - Parsed 26 events from playlist
+2026-01-13 02:29:23,254 - M3U8Importer - INFO - Imported: Liga Femenil vs Toluca vs Atlas
+2026-01-13 02:29:23,258 - M3U8Importer - INFO - Imported: Liga Femenil vs Mazatlan vs Santos
+2026-01-13 02:29:23,262 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 02:29:23,265 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 02:29:23,269 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 02:29:23,273 - M3U8Importer - INFO - Imported: Aguila vs Mexicalli en Charros Jalisco
+2026-01-13 02:29:23,277 - M3U8Importer - INFO - Imported: Algodonero vs Guasave en Tomateros Culiacan
+2026-01-13 02:29:23,280 - M3U8Importer - INFO - Imported: JAZZ vs CAVALIERS
+2026-01-13 02:29:23,284 - M3U8Importer - INFO - Imported: CELTICS vs PACERS
+2026-01-13 02:29:23,289 - M3U8Importer - INFO - Imported: NETS vs MAVERICKS
+2026-01-13 02:29:23,293 - M3U8Importer - INFO - Imported: LAKERS vs KINGS
+2026-01-13 02:29:23,297 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 02:29:23,301 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 02:29:23,305 - M3U8Importer - INFO - Imported: TAMPA BAY vs PHILADELPHIA
+2026-01-13 02:29:23,308 - M3U8Importer - INFO - Imported: SEATTLE vs NY RANGERS
+2026-01-13 02:29:23,313 - M3U8Importer - INFO - Imported: CAROLINA vs DETROIT
+2026-01-13 02:29:23,316 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 02:29:23,320 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 02:29:23,323 - M3U8Importer - INFO - Imported: EDMONTON vs CHICAGO
+2026-01-13 02:29:23,327 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 02:29:23,331 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 02:29:23,335 - M3U8Importer - INFO - Imported: DALLAS vs LA KINGS
+2026-01-13 02:29:23,339 - M3U8Importer - INFO - Imported: Fox vs occer
+2026-01-13 02:29:23,339 - M3U8Importer - INFO - Skipping duplicate: ONE Soccer vs ONE Soccer
+2026-01-13 02:29:23,343 - M3U8Importer - INFO - Imported: Tennis Sky vs SKY Sports Tennis
+2026-01-13 02:29:23,347 - M3U8Importer - INFO - Imported: Tenni vs Channel
+2026-01-13 02:29:23,348 - M3U8Importer - INFO - Import complete: 25 imported, 1 duplicates, 0 errors
+2026-01-13 02:29:23,348 - DailyImporter - INFO - Import completed:
+2026-01-13 02:29:23,348 - DailyImporter - INFO -   Parsed:     26
+2026-01-13 02:29:23,348 - DailyImporter - INFO -   Imported:   25
+2026-01-13 02:29:23,348 - DailyImporter - INFO -   Duplicates: 1
+2026-01-13 02:29:23,348 - DailyImporter - INFO -   Errors:     0
+2026-01-13 02:29:23,348 - DailyImporter - INFO -   Event IDs: [1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763, 1768267763]
+2026-01-13 02:29:23,348 - DailyImporter - INFO - Service started. Running schedule...
+2026-01-13 04:22:55,700 - DailyImporter - INFO - Received signal 15, shutting down...
+2026-01-13 04:23:23,374 - DailyImporter - INFO - Service stopped
+2026-01-13 04:23:23,550 - DailyImporter - INFO - Starting daily import service...
+2026-01-13 04:23:23,550 - DailyImporter - INFO - Scheduling daily import at 06:00
+2026-01-13 04:23:23,550 - DailyImporter - INFO - Running initial import...
+2026-01-13 04:23:23,550 - DailyImporter - INFO - ============================================================
+2026-01-13 04:23:23,550 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-13 04:23:23,550 - DailyImporter - INFO - ============================================================
+2026-01-13 04:23:23,550 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 04:23:23,551 - DailyImporter - INFO - Auto-approve: False
+2026-01-13 04:23:23,551 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 04:23:26,263 - M3U8Parser - INFO - ✓ Parsed event: Liga Femenil vs Mazatlan vs Santos (Sports)
+2026-01-13 04:23:26,264 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 04:23:26,264 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 04:23:26,264 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 04:23:26,264 - M3U8Parser - INFO - ✓ Parsed event: Aguila vs Mexicalli en Charros Jalisco (Sports)
+2026-01-13 04:23:26,264 - M3U8Parser - INFO - ✓ Parsed event: Algodonero vs Guasave en Tomateros Culiacan (Sports)
+2026-01-13 04:23:26,264 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-13 04:23:26,264 - M3U8Parser - INFO - ✓ Parsed event: JAZZ vs CAVALIERS (NBA)
+2026-01-13 04:23:26,265 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN 1
+2026-01-13 04:23:26,265 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN Pacific
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: CELTICS vs PACERS (NBA)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: NETS vs MAVERICKS (NBA)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: LAKERS vs KINGS (NBA)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PHILADELPHIA (NHL)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: SEATTLE vs NY RANGERS (NHL)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: CAROLINA vs DETROIT (NHL)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 04:23:26,265 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 04:23:26,266 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs CHICAGO (NBA)
+2026-01-13 04:23:26,266 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 04:23:26,266 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 04:23:26,266 - M3U8Parser - INFO - ✓ Parsed event: DALLAS vs LA KINGS (NHL)
+2026-01-13 04:23:26,266 - M3U8Parser - INFO - ✓ Parsed event: Fox vs occer (Soccer)
+2026-01-13 04:23:26,267 - M3U8Parser - INFO - ✓ Parsed event: ONE Soccer vs ONE Soccer (Soccer)
+2026-01-13 04:23:26,267 - M3U8Parser - INFO - ✓ Parsed event: Tennis Sky vs SKY Sports Tennis (Tennis)
+2026-01-13 04:23:26,267 - M3U8Parser - INFO - ✓ Parsed event: Tenni vs Channel (Tennis)
+2026-01-13 04:23:26,267 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-13 04:23:26,270 - M3U8Parser - INFO - Parsed 25 events from playlist
+2026-01-13 04:23:26,278 - M3U8Importer - INFO - Imported: Liga Femenil vs Mazatlan vs Santos
+2026-01-13 04:23:26,283 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 04:23:26,288 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 04:23:26,296 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 04:23:26,301 - M3U8Importer - INFO - Imported: Aguila vs Mexicalli en Charros Jalisco
+2026-01-13 04:23:26,306 - M3U8Importer - INFO - Imported: Algodonero vs Guasave en Tomateros Culiacan
+2026-01-13 04:23:26,311 - M3U8Importer - INFO - Imported: JAZZ vs CAVALIERS
+2026-01-13 04:23:26,319 - M3U8Importer - INFO - Imported: CELTICS vs PACERS
+2026-01-13 04:23:26,326 - M3U8Importer - INFO - Imported: NETS vs MAVERICKS
+2026-01-13 04:23:26,330 - M3U8Importer - INFO - Imported: LAKERS vs KINGS
+2026-01-13 04:23:26,335 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 04:23:26,339 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 04:23:26,344 - M3U8Importer - INFO - Imported: TAMPA BAY vs PHILADELPHIA
+2026-01-13 04:23:26,348 - M3U8Importer - INFO - Imported: SEATTLE vs NY RANGERS
+2026-01-13 04:23:26,353 - M3U8Importer - INFO - Imported: CAROLINA vs DETROIT
+2026-01-13 04:23:26,358 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 04:23:26,364 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 04:23:26,370 - M3U8Importer - INFO - Imported: EDMONTON vs CHICAGO
+2026-01-13 04:23:26,374 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 04:23:26,379 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 04:23:26,385 - M3U8Importer - INFO - Imported: DALLAS vs LA KINGS
+2026-01-13 04:23:26,389 - M3U8Importer - INFO - Imported: Fox vs occer
+2026-01-13 04:23:26,393 - M3U8Importer - INFO - Imported: ONE Soccer vs ONE Soccer
+2026-01-13 04:23:26,398 - M3U8Importer - INFO - Imported: Tennis Sky vs SKY Sports Tennis
+2026-01-13 04:23:26,403 - M3U8Importer - INFO - Imported: Tenni vs Channel
+2026-01-13 04:23:26,403 - M3U8Importer - INFO - Import complete: 25 imported, 0 duplicates, 0 errors
+2026-01-13 04:23:26,403 - DailyImporter - INFO - Import completed:
+2026-01-13 04:23:26,403 - DailyImporter - INFO -   Parsed:     25
+2026-01-13 04:23:26,403 - DailyImporter - INFO -   Imported:   25
+2026-01-13 04:23:26,403 - DailyImporter - INFO -   Duplicates: 0
+2026-01-13 04:23:26,403 - DailyImporter - INFO -   Errors:     0
+2026-01-13 04:23:26,403 - DailyImporter - INFO -   Event IDs: [1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606, 1768274606]
+2026-01-13 04:23:26,403 - DailyImporter - INFO - Service started. Running schedule...
+2026-01-13 04:52:31,812 - DailyImporter - INFO - Received signal 15, shutting down...
+2026-01-13 04:53:26,409 - DailyImporter - INFO - Service stopped
+2026-01-13 04:53:26,605 - DailyImporter - INFO - Starting daily import service...
+2026-01-13 04:53:26,605 - DailyImporter - INFO - Scheduling daily import at 06:00
+2026-01-13 04:53:26,605 - DailyImporter - INFO - Running initial import...
+2026-01-13 04:53:26,605 - DailyImporter - INFO - ============================================================
+2026-01-13 04:53:26,605 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-13 04:53:26,605 - DailyImporter - INFO - ============================================================
+2026-01-13 04:53:26,605 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 04:53:26,605 - DailyImporter - INFO - Auto-approve: False
+2026-01-13 04:53:26,605 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 04:53:30,108 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 04:53:30,108 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 04:53:30,109 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 04:53:30,109 - M3U8Parser - INFO - ✓ Parsed event: Aguila vs Mexicalli en Charros Jalisco (Sports)
+2026-01-13 04:53:30,110 - M3U8Parser - INFO - ✓ Parsed event: Algodonero vs Guasave en Tomateros Culiacan (Sports)
+2026-01-13 04:53:30,111 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-13 04:53:30,111 - M3U8Parser - INFO - ✓ Parsed event: JAZZ vs CAVALIERS (NBA)
+2026-01-13 04:53:30,111 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN 1
+2026-01-13 04:53:30,111 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN Pacific
+2026-01-13 04:53:30,111 - M3U8Parser - INFO - ✓ Parsed event: CELTICS vs PACERS (NBA)
+2026-01-13 04:53:30,112 - M3U8Parser - INFO - ✓ Parsed event: NETS vs MAVERICKS (NBA)
+2026-01-13 04:53:30,112 - M3U8Parser - INFO - ✓ Parsed event: LAKERS vs KINGS (NBA)
+2026-01-13 04:53:30,113 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 04:53:30,113 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 04:53:30,114 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PHILADELPHIA (NHL)
+2026-01-13 04:53:30,114 - M3U8Parser - INFO - ✓ Parsed event: SEATTLE vs NY RANGERS (NHL)
+2026-01-13 04:53:30,115 - M3U8Parser - INFO - ✓ Parsed event: CAROLINA vs DETROIT (NHL)
+2026-01-13 04:53:30,115 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 04:53:30,116 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 04:53:30,117 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs CHICAGO (NBA)
+2026-01-13 04:53:30,118 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 04:53:30,119 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 04:53:30,120 - M3U8Parser - INFO - ✓ Parsed event: DALLAS vs LA KINGS (NHL)
+2026-01-13 04:53:30,121 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-13 04:53:30,127 - M3U8Parser - INFO - Parsed 20 events from playlist
+2026-01-13 04:53:30,142 - M3U8Importer - INFO - Imported: TEXANS vs STEELERS
+2026-01-13 04:53:30,143 - M3U8Importer - INFO - Same event found, adding alternate source: TEXANS vs STEELERS (005 LAT: NFL 01 / TEXANS @ STEELERS - 7:15PM en Espanol - ESPN HD)
+2026-01-13 04:53:30,147 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 04:53:30,147 - M3U8Importer - INFO - Skipping duplicate: TEXANS vs STEELERS
+2026-01-13 04:53:30,147 - M3U8Importer - INFO - Same event found, adding alternate source: TEXANS vs STEELERS (005 UK: NFL 01 / TEXANS @ STEELERS - 7:15PM - SKY NFL)
+2026-01-13 04:53:30,152 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 04:53:30,152 - M3U8Importer - INFO - Skipping duplicate: TEXANS vs STEELERS
+2026-01-13 04:53:30,158 - M3U8Importer - INFO - Imported: Aguila vs Mexicalli en Charros Jalisco
+2026-01-13 04:53:30,163 - M3U8Importer - INFO - Imported: Algodonero vs Guasave en Tomateros Culiacan
+2026-01-13 04:53:30,169 - M3U8Importer - INFO - Imported: JAZZ vs CAVALIERS
+2026-01-13 04:53:30,176 - M3U8Importer - INFO - Imported: CELTICS vs PACERS
+2026-01-13 04:53:30,181 - M3U8Importer - INFO - Imported: NETS vs MAVERICKS
+2026-01-13 04:53:30,190 - M3U8Importer - INFO - Imported: LAKERS vs KINGS
+2026-01-13 04:53:30,195 - M3U8Importer - INFO - Imported: HORNETS vs CLIPPERS
+2026-01-13 04:53:30,195 - M3U8Importer - INFO - Same event found, adding alternate source: HORNETS vs CLIPPERS (007 USA: NBA 06 / HORNETS @ CLIPPERS - 9:30PM - Fanduel SoCal)
+2026-01-13 04:53:30,200 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 04:53:30,200 - M3U8Importer - INFO - Skipping duplicate: HORNETS vs CLIPPERS
+2026-01-13 04:53:30,208 - M3U8Importer - INFO - Imported: TAMPA BAY vs PHILADELPHIA
+2026-01-13 04:53:30,216 - M3U8Importer - INFO - Imported: SEATTLE vs NY RANGERS
+2026-01-13 04:53:30,222 - M3U8Importer - INFO - Imported: CAROLINA vs DETROIT
+2026-01-13 04:53:30,226 - M3U8Importer - INFO - Imported: NEW JERSEY vs MINNESOTA
+2026-01-13 04:53:30,227 - M3U8Importer - INFO - Same event found, adding alternate source: NEW JERSEY vs MINNESOTA (008 USA: NHL 04 / NEW JERSEY @ MINNESOTA - 7:00PM - Fanduel North)
+2026-01-13 04:53:30,231 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 04:53:30,231 - M3U8Importer - INFO - Skipping duplicate: NEW JERSEY vs MINNESOTA
+2026-01-13 04:53:30,238 - M3U8Importer - INFO - Imported: EDMONTON vs CHICAGO
+2026-01-13 04:53:30,244 - M3U8Importer - INFO - Imported: TORONTO vs COLORADO
+2026-01-13 04:53:30,244 - M3U8Importer - INFO - Same event found, adding alternate source: TORONTO vs COLORADO (008 USA: NHL 06 / TORONTO @ COLORADO - 9:00PM - Altitude Denver)
+2026-01-13 04:53:30,248 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 04:53:30,249 - M3U8Importer - INFO - Skipping duplicate: TORONTO vs COLORADO
+2026-01-13 04:53:30,256 - M3U8Importer - INFO - Imported: DALLAS vs LA KINGS
+2026-01-13 04:53:30,257 - M3U8Importer - INFO - Import complete: 15 imported, 5 duplicates, 0 alternate sources, 0 errors
+2026-01-13 04:53:30,257 - DailyImporter - INFO - Import completed:
+2026-01-13 04:53:30,257 - DailyImporter - INFO -   Parsed:     20
+2026-01-13 04:53:30,257 - DailyImporter - INFO -   Imported:   15
+2026-01-13 04:53:30,257 - DailyImporter - INFO -   Duplicates: 5
+2026-01-13 04:53:30,257 - DailyImporter - INFO -   Errors:     0
+2026-01-13 04:53:30,257 - DailyImporter - INFO -   Event IDs: [1768276410140, 1768276410156, 1768276410161, 1768276410166, 1768276410172, 1768276410179, 1768276410187, 1768276410193, 1768276410205, 1768276410213, 1768276410219, 1768276410224, 1768276410235, 1768276410240, 1768276410251]
+2026-01-13 04:53:30,257 - DailyImporter - INFO - Service started. Running schedule...
+2026-01-13 06:00:30,275 - DailyImporter - INFO - ============================================================
+2026-01-13 06:00:30,276 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-13 06:00:30,276 - DailyImporter - INFO - ============================================================
+2026-01-13 06:00:30,276 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 06:00:30,276 - DailyImporter - INFO - Auto-approve: False
+2026-01-13 06:00:30,277 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-13 06:00:34,552 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 06:00:34,552 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 06:00:34,552 - M3U8Parser - INFO - ✓ Parsed event: TEXANS vs STEELERS (NFL)
+2026-01-13 06:00:34,552 - M3U8Parser - INFO - ✓ Parsed event: Aguila vs Mexicalli en Charros Jalisco (Sports)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: Algodonero vs Guasave en Tomateros Culiacan (Sports)
+2026-01-13 06:00:34,553 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: JAZZ vs CAVALIERS (NBA)
+2026-01-13 06:00:34,553 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN 1
+2026-01-13 06:00:34,553 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA 02 / 76ERS @ RAPTORS 6:30PM - LAKERS @ KINGS 9:00PM - SN Pacific
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: CELTICS vs PACERS (NBA)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: NETS vs MAVERICKS (NBA)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: LAKERS vs KINGS (NBA)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: HORNETS vs CLIPPERS (NBA)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PHILADELPHIA (NHL)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: SEATTLE vs NY RANGERS (NHL)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: CAROLINA vs DETROIT (NHL)
+2026-01-13 06:00:34,553 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 06:00:34,554 - M3U8Parser - INFO - ✓ Parsed event: NEW JERSEY vs MINNESOTA (NHL)
+2026-01-13 06:00:34,554 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs CHICAGO (NBA)
+2026-01-13 06:00:34,554 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 06:00:34,554 - M3U8Parser - INFO - ✓ Parsed event: TORONTO vs COLORADO (NHL)
+2026-01-13 06:00:34,554 - M3U8Parser - INFO - ✓ Parsed event: DALLAS vs LA KINGS (NHL)
+2026-01-13 06:00:34,555 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-13 06:00:34,556 - M3U8Parser - INFO - ✓ Parsed event: La Nue vs a Casa (Sports)
+2026-01-13 06:00:34,558 - M3U8Parser - INFO - Parsed 21 events from playlist
+2026-01-13 06:00:34,563 - M3U8Importer - INFO - Same event found, adding alternate source: TEXANS vs STEELERS (005 LAT: NFL 01 / TEXANS @ STEELERS - 7:15PM en Espanol - Canal 5)
+2026-01-13 06:00:34,567 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,567 - M3U8Importer - INFO - Skipping duplicate: TEXANS vs STEELERS
+2026-01-13 06:00:34,567 - M3U8Importer - INFO - Same event found, adding alternate source: TEXANS vs STEELERS (005 LAT: NFL 01 / TEXANS @ STEELERS - 7:15PM en Espanol - ESPN HD)
+2026-01-13 06:00:34,570 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,570 - M3U8Importer - INFO - Skipping duplicate: TEXANS vs STEELERS
+2026-01-13 06:00:34,570 - M3U8Importer - INFO - Same event found, adding alternate source: TEXANS vs STEELERS (005 UK: NFL 01 / TEXANS @ STEELERS - 7:15PM - SKY NFL)
+2026-01-13 06:00:34,574 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,574 - M3U8Importer - INFO - Skipping duplicate: TEXANS vs STEELERS
+2026-01-13 06:00:34,574 - M3U8Importer - INFO - Same event found, adding alternate source: Aguila vs Mexicalli en Charros Jalisco (006 LAT: LMP 01 / Aguilas Mexicalli en Charros Jalisco - 7:30PM - TVCD)
+2026-01-13 06:00:34,577 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,577 - M3U8Importer - INFO - Skipping duplicate: Aguila vs Mexicalli en Charros Jalisco
+2026-01-13 06:00:34,577 - M3U8Importer - INFO - Same event found, adding alternate source: Algodonero vs Guasave en Tomateros Culiacan (006 LAT: LMP 02 / Algodoneros Guasave en Tomateros Culiacan - 8:05PM - FOX One)
+2026-01-13 06:00:34,581 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,581 - M3U8Importer - INFO - Skipping duplicate: Algodonero vs Guasave en Tomateros Culiacan
+2026-01-13 06:00:34,581 - M3U8Importer - INFO - Same event found, adding alternate source: JAZZ vs CAVALIERS (007 USA: NBA 01 / JAZZ @ CAVALIERS - 6:00PM - Fanduel Ohio)
+2026-01-13 06:00:34,584 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,584 - M3U8Importer - INFO - Skipping duplicate: JAZZ vs CAVALIERS
+2026-01-13 06:00:34,584 - M3U8Importer - INFO - Same event found, adding alternate source: CELTICS vs PACERS (007 USA: NBA 03 / CELTICS @ PACERS - 6:30PM - Fanduel Indiana)
+2026-01-13 06:00:34,587 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,588 - M3U8Importer - INFO - Skipping duplicate: CELTICS vs PACERS
+2026-01-13 06:00:34,588 - M3U8Importer - INFO - Same event found, adding alternate source: NETS vs MAVERICKS (007 USA: NBA 04 / NETS @ MAVERICKS - 6:30PM - YES Network)
+2026-01-13 06:00:34,590 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,591 - M3U8Importer - INFO - Skipping duplicate: NETS vs MAVERICKS
+2026-01-13 06:00:34,591 - M3U8Importer - INFO - Same event found, adding alternate source: LAKERS vs KINGS (007 USA: NBA 05 / LAKERS @ KINGS - 9:00PM - Spectrum)
+2026-01-13 06:00:34,593 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,594 - M3U8Importer - INFO - Skipping duplicate: LAKERS vs KINGS
+2026-01-13 06:00:34,594 - M3U8Importer - INFO - Same event found, adding alternate source: HORNETS vs CLIPPERS (007 USA: NBA 06 / HORNETS @ CLIPPERS - 9:30PM - NBA TV Canada)
+2026-01-13 06:00:34,597 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,597 - M3U8Importer - INFO - Skipping duplicate: HORNETS vs CLIPPERS
+2026-01-13 06:00:34,597 - M3U8Importer - INFO - Same event found, adding alternate source: HORNETS vs CLIPPERS (007 USA: NBA 06 / HORNETS @ CLIPPERS - 9:30PM - Fanduel SoCal)
+2026-01-13 06:00:34,600 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,600 - M3U8Importer - INFO - Skipping duplicate: HORNETS vs CLIPPERS
+2026-01-13 06:00:34,600 - M3U8Importer - INFO - Same event found, adding alternate source: TAMPA BAY vs PHILADELPHIA (008 USA: NHL 01 / TAMPA BAY @ PHILADELPHIA - 6:00PM- NBCS Philadelphia)
+2026-01-13 06:00:34,604 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,604 - M3U8Importer - INFO - Skipping duplicate: TAMPA BAY vs PHILADELPHIA
+2026-01-13 06:00:34,604 - M3U8Importer - INFO - Same event found, adding alternate source: SEATTLE vs NY RANGERS (008 USA: NHL 02 / SEATTLE @ NY RANGERS - 6:00PM - MSG)
+2026-01-13 06:00:34,607 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,607 - M3U8Importer - INFO - Skipping duplicate: SEATTLE vs NY RANGERS
+2026-01-13 06:00:34,607 - M3U8Importer - INFO - Same event found, adding alternate source: CAROLINA vs DETROIT (008 USA: NHL 03 / CAROLINA @ DETROIT - 6:00PM - Fanduel Detroit)
+2026-01-13 06:00:34,611 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,611 - M3U8Importer - INFO - Skipping duplicate: CAROLINA vs DETROIT
+2026-01-13 06:00:34,611 - M3U8Importer - INFO - Same event found, adding alternate source: NEW JERSEY vs MINNESOTA (008 USA: NHL 04 / NEW JERSEY @ MINNESOTA - 7:00PM - MSG +)
+2026-01-13 06:00:34,614 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,614 - M3U8Importer - INFO - Skipping duplicate: NEW JERSEY vs MINNESOTA
+2026-01-13 06:00:34,614 - M3U8Importer - INFO - Same event found, adding alternate source: NEW JERSEY vs MINNESOTA (008 USA: NHL 04 / NEW JERSEY @ MINNESOTA - 7:00PM - Fanduel North)
+2026-01-13 06:00:34,618 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,618 - M3U8Importer - INFO - Skipping duplicate: NEW JERSEY vs MINNESOTA
+2026-01-13 06:00:34,619 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs CHICAGO (008 USA: NBA 05 / EDMONTON @ CHICAGO - 7:30PM - NBCS Chicago)
+2026-01-13 06:00:34,622 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,622 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs CHICAGO
+2026-01-13 06:00:34,622 - M3U8Importer - INFO - Same event found, adding alternate source: TORONTO vs COLORADO (008 USA: NHL 06 / TORONTO @ COLORADO - 9:00PM - SN Ontario)
+2026-01-13 06:00:34,626 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,626 - M3U8Importer - INFO - Skipping duplicate: TORONTO vs COLORADO
+2026-01-13 06:00:34,626 - M3U8Importer - INFO - Same event found, adding alternate source: TORONTO vs COLORADO (008 USA: NHL 06 / TORONTO @ COLORADO - 9:00PM - Altitude Denver)
+2026-01-13 06:00:34,630 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,630 - M3U8Importer - INFO - Skipping duplicate: TORONTO vs COLORADO
+2026-01-13 06:00:34,630 - M3U8Importer - INFO - Same event found, adding alternate source: DALLAS vs LA KINGS (008 USA: NHL 07 / DALLAS @ LA KINGS - 9:00PM - Fanduel West)
+2026-01-13 06:00:34,633 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-13 06:00:34,634 - M3U8Importer - INFO - Skipping duplicate: DALLAS vs LA KINGS
+2026-01-13 06:00:34,640 - M3U8Importer - INFO - Imported: La Nue vs a Casa
+2026-01-13 06:00:34,640 - M3U8Importer - INFO - Import complete: 1 imported, 20 duplicates, 0 alternate sources, 0 errors
+2026-01-13 06:00:34,640 - DailyImporter - INFO - Import completed:
+2026-01-13 06:00:34,640 - DailyImporter - INFO -   Parsed:     21
+2026-01-13 06:00:34,640 - DailyImporter - INFO -   Imported:   1
+2026-01-13 06:00:34,640 - DailyImporter - INFO -   Duplicates: 20
+2026-01-13 06:00:34,640 - DailyImporter - INFO -   Errors:     0
+2026-01-13 06:00:34,640 - DailyImporter - INFO -   Event IDs: [1768280434636]
+2026-01-14 06:00:35,039 - DailyImporter - INFO - ============================================================
+2026-01-14 06:00:35,040 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-14 06:00:35,040 - DailyImporter - INFO - ============================================================
+2026-01-14 06:00:35,040 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-14 06:00:35,040 - DailyImporter - INFO - Auto-approve: False
+2026-01-14 06:00:35,040 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-14 06:00:39,275 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: LIGA MX / NECAXA vs MONTERREY 7:00PM - JUAREZ vs CHIVAS 9:00PM - Azteca 7
+2026-01-14 06:00:39,275 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: LIGA MX / PACHUCA vs LEON 7:00PM - JUAREZ vs CHIVAS 9:00PM - FOX One
+2026-01-14 06:00:39,275 - M3U8Parser - WARNING - Could not extract teams from: 004 MEX: Bundesliga / Wolfsburg vs St Pauli 11:30AM - Colonia vs Bayern 1:30PM - SKY
+2026-01-14 06:00:39,275 - M3U8Parser - WARNING - Could not extract teams from: 005 USA: Serie A / Napoli vs Parma 11:30AM - Inter vs Lecce 1:45PM - Golazo
+2026-01-14 06:00:39,275 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: NBA T vs Canada (NBA)
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: SUNS vs HEAT (NBA)
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: BULLS vs ROCKETS (NBA)
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: NUGGETS vs PELICANS (NBA)
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: SPURS vs THUNDER (NBA)
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: SPURS vs THUNDER (NBA)
+2026-01-14 06:00:39,276 - M3U8Parser - INFO - ✓ Parsed event: TIMBERWOLVES vs BUCKS (NBA)
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: TIMBERWOLVES vs BUCKS (NBA)
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: HAWKS vs LAKERS (NBA)
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: HAWKS vs LAKERS (NBA)
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: BLAZERS vs WARRIORS (NBA)
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: BLAZERS vs WARRIORS (NBA)
+2026-01-14 06:00:39,277 - M3U8Parser - WARNING - Could not extract teams from: 008 USA: NHL 01 / VANCOUVER @ OTTAWA 6:00PM - DALLAS @ ANAHEIM 9:00PM - SN Pacific
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: MONTREAL vs WASHINGTON (NHL)
+2026-01-14 06:00:39,277 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PITTSBURGH (NHL)
+2026-01-14 06:00:39,278 - M3U8Parser - INFO - ✓ Parsed event: CALGARY vs COLUMBUS (NHL)
+2026-01-14 06:00:39,278 - M3U8Parser - INFO - ✓ Parsed event: CALGARY vs COLUMBUS (NHL)
+2026-01-14 06:00:39,278 - M3U8Parser - INFO - ✓ Parsed event: DETROIT vs BOSTON (NHL)
+2026-01-14 06:00:39,278 - M3U8Parser - INFO - ✓ Parsed event: NY ISLANDERS vs WINNIPEG (NHL)
+2026-01-14 06:00:39,278 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs NASHVILLE (NHL)
+2026-01-14 06:00:39,278 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs NASHVILLE (NHL)
+2026-01-14 06:00:39,279 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-14 06:00:39,282 - M3U8Parser - INFO - Parsed 20 events from playlist
+2026-01-14 06:00:39,287 - M3U8Importer - INFO - Same event found, adding alternate source: NBA T vs Canada (007 USA: NBA 01 / SUNS @ HEAT 6:30PM - HAWKS @ LAKERS 9:30PM - NBA TV Canada)
+2026-01-14 06:00:39,292 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,293 - M3U8Importer - INFO - Skipping duplicate: NBA T vs Canada
+2026-01-14 06:00:39,293 - M3U8Importer - INFO - Same event found, adding alternate source: SUNS vs HEAT (007 USA: NBA 01 / SUNS @ HEAT - 6:30PM - Fanduel Sun)
+2026-01-14 06:00:39,296 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,296 - M3U8Importer - INFO - Skipping duplicate: SUNS vs HEAT
+2026-01-14 06:00:39,296 - M3U8Importer - INFO - Same event found, adding alternate source: BULLS vs ROCKETS (007 USA: NBA 02 / BULLS @ ROCKETS - 7:00PM - NBCS Chicago)
+2026-01-14 06:00:39,300 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,300 - M3U8Importer - INFO - Skipping duplicate: BULLS vs ROCKETS
+2026-01-14 06:00:39,300 - M3U8Importer - INFO - Same event found, adding alternate source: NUGGETS vs PELICANS (007 USA: NBA 03 / NUGGETS @ PELICANS - 7:00PM - Altitude Denver)
+2026-01-14 06:00:39,303 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,304 - M3U8Importer - INFO - Skipping duplicate: NUGGETS vs PELICANS
+2026-01-14 06:00:39,304 - M3U8Importer - INFO - Same event found, adding alternate source: SPURS vs THUNDER (007 USA: NBA 04 / SPURS @ THUNDER - 7:00PM - NBC NY)
+2026-01-14 06:00:39,307 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,307 - M3U8Importer - INFO - Skipping duplicate: SPURS vs THUNDER
+2026-01-14 06:00:39,307 - M3U8Importer - INFO - Same event found, adding alternate source: SPURS vs THUNDER (007 USA: NBA 04 / SPURS @ THUNDER - 7:00PM - NBA PASS)
+2026-01-14 06:00:39,311 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,311 - M3U8Importer - INFO - Skipping duplicate: SPURS vs THUNDER
+2026-01-14 06:00:39,311 - M3U8Importer - INFO - Same event found, adding alternate source: TIMBERWOLVES vs BUCKS (007 USA: NBA 05 / TIMBERWOLVES @ BUCKS - 7:00PM - NBA PASS)
+2026-01-14 06:00:39,315 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,315 - M3U8Importer - INFO - Skipping duplicate: TIMBERWOLVES vs BUCKS
+2026-01-14 06:00:39,315 - M3U8Importer - INFO - Same event found, adding alternate source: TIMBERWOLVES vs BUCKS (007 USA: NBA 05 / TIMBERWOLVES @ BUCKS - 7:00PM - Fanduel Wisconsin)
+2026-01-14 06:00:39,319 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,319 - M3U8Importer - INFO - Skipping duplicate: TIMBERWOLVES vs BUCKS
+2026-01-14 06:00:39,325 - M3U8Importer - INFO - Imported: HAWKS vs LAKERS
+2026-01-14 06:00:39,325 - M3U8Importer - INFO - Same event found, adding alternate source: HAWKS vs LAKERS (007 USA: NBA 06 / HAWKS @ LAKERS - 9:30PM - Fanduel Georgia)
+2026-01-14 06:00:39,331 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,331 - M3U8Importer - INFO - Skipping duplicate: HAWKS vs LAKERS
+2026-01-14 06:00:39,336 - M3U8Importer - INFO - Imported: BLAZERS vs WARRIORS
+2026-01-14 06:00:39,337 - M3U8Importer - INFO - Same event found, adding alternate source: BLAZERS vs WARRIORS (007 USA: NBA 07 / BLAZERS @ WARRIORS - 10:00PM - SN 1)
+2026-01-14 06:00:39,340 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,340 - M3U8Importer - INFO - Skipping duplicate: BLAZERS vs WARRIORS
+2026-01-14 06:00:39,341 - M3U8Importer - INFO - Same event found, adding alternate source: MONTREAL vs WASHINGTON (008 USA: NHL 02 / MONTREAL @ WASHINGTON - 6:00PM - TSN 2)
+2026-01-14 06:00:39,345 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,345 - M3U8Importer - INFO - Skipping duplicate: MONTREAL vs WASHINGTON
+2026-01-14 06:00:39,345 - M3U8Importer - INFO - Same event found, adding alternate source: TAMPA BAY vs PITTSBURGH (008 USA: NHL 03 / TAMPA BAY @ PITTSBURGH - 6:00PM - ATT Pittsburgh)
+2026-01-14 06:00:39,351 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,351 - M3U8Importer - INFO - Skipping duplicate: TAMPA BAY vs PITTSBURGH
+2026-01-14 06:00:39,351 - M3U8Importer - INFO - Same event found, adding alternate source: CALGARY vs COLUMBUS (008 USA: NHL 04 / CALGARY @ COLUMBUS - 6:00PM - SportsNet West)
+2026-01-14 06:00:39,356 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,356 - M3U8Importer - INFO - Skipping duplicate: CALGARY vs COLUMBUS
+2026-01-14 06:00:39,356 - M3U8Importer - INFO - Same event found, adding alternate source: CALGARY vs COLUMBUS (008 USA: NHL 04 / CALGARY @ COLUMBUS - 6:00PM - Fanduel Cincinnati)
+2026-01-14 06:00:39,360 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,361 - M3U8Importer - INFO - Skipping duplicate: CALGARY vs COLUMBUS
+2026-01-14 06:00:39,361 - M3U8Importer - INFO - Same event found, adding alternate source: DETROIT vs BOSTON (008 USA: NHL 05 / DETROIT @ BOSTON - 6:30PM - NESN Boston)
+2026-01-14 06:00:39,364 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,365 - M3U8Importer - INFO - Skipping duplicate: DETROIT vs BOSTON
+2026-01-14 06:00:39,365 - M3U8Importer - INFO - Same event found, adding alternate source: NY ISLANDERS vs WINNIPEG (008 USA: NHL 06 / NY ISLANDERS @ WINNIPEG - 7:00PM - MSG +)
+2026-01-14 06:00:39,370 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,370 - M3U8Importer - INFO - Skipping duplicate: NY ISLANDERS vs WINNIPEG
+2026-01-14 06:00:39,371 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs NASHVILLE (008 USA: NHL 07 / EDMONTON @ NASHVILLE - 7:00PM - Fanduel South)
+2026-01-14 06:00:39,376 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,376 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs NASHVILLE
+2026-01-14 06:00:39,376 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs NASHVILLE (008 USA: NHL 07 / EDMONTON @ NASHVILLE - 7:00PM - SN Ontario)
+2026-01-14 06:00:39,380 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:00:39,381 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs NASHVILLE
+2026-01-14 06:00:39,381 - M3U8Importer - INFO - Import complete: 2 imported, 18 duplicates, 0 alternate sources, 0 errors
+2026-01-14 06:00:39,381 - DailyImporter - INFO - Import completed:
+2026-01-14 06:00:39,381 - DailyImporter - INFO -   Parsed:     20
+2026-01-14 06:00:39,381 - DailyImporter - INFO -   Imported:   2
+2026-01-14 06:00:39,381 - DailyImporter - INFO -   Duplicates: 18
+2026-01-14 06:00:39,381 - DailyImporter - INFO -   Errors:     0
+2026-01-14 06:00:39,381 - DailyImporter - INFO -   Event IDs: [1768366839321, 1768366839334]
+2026-01-14 06:04:50,112 - DailyImporter - INFO - Received signal 15, shutting down...
+2026-01-14 06:05:39,382 - DailyImporter - INFO - Service stopped
+2026-01-14 06:05:39,585 - DailyImporter - INFO - Starting daily import service...
+2026-01-14 06:05:39,585 - DailyImporter - INFO - Scheduling daily import at 06:00
+2026-01-14 06:05:39,586 - DailyImporter - INFO - Running initial import...
+2026-01-14 06:05:39,586 - DailyImporter - INFO - ============================================================
+2026-01-14 06:05:39,586 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-14 06:05:39,586 - DailyImporter - INFO - ============================================================
+2026-01-14 06:05:39,586 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-14 06:05:39,586 - DailyImporter - INFO - Auto-approve: False
+2026-01-14 06:05:39,586 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-14 06:05:45,358 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: LIGA MX / NECAXA vs MONTERREY 7:00PM - JUAREZ vs CHIVAS 9:00PM - Azteca 7
+2026-01-14 06:05:45,359 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: LIGA MX / PACHUCA vs LEON 7:00PM - JUAREZ vs CHIVAS 9:00PM - FOX One
+2026-01-14 06:05:45,359 - M3U8Parser - WARNING - Could not extract teams from: 004 MEX: Bundesliga / Wolfsburg vs St Pauli 11:30AM - Colonia vs Bayern 1:30PM - SKY
+2026-01-14 06:05:45,359 - M3U8Parser - WARNING - Could not extract teams from: 005 USA: Serie A / Napoli vs Parma 11:30AM - Inter vs Lecce 1:45PM - Golazo
+2026-01-14 06:05:45,359 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-14 06:05:45,363 - M3U8Parser - INFO - ✓ Parsed event: NBA T vs Canada (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: SUNS vs HEAT (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: BULLS vs ROCKETS (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: NUGGETS vs PELICANS (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: SPURS vs THUNDER (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: SPURS vs THUNDER (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: TIMBERWOLVES vs BUCKS (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: TIMBERWOLVES vs BUCKS (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: HAWKS vs LAKERS (NBA)
+2026-01-14 06:05:45,364 - M3U8Parser - INFO - ✓ Parsed event: HAWKS vs LAKERS (NBA)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: BLAZERS vs WARRIORS (NBA)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: BLAZERS vs WARRIORS (NBA)
+2026-01-14 06:05:45,365 - M3U8Parser - WARNING - Could not extract teams from: 008 USA: NHL 01 / VANCOUVER @ OTTAWA 6:00PM - DALLAS @ ANAHEIM 9:00PM - SN Pacific
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: MONTREAL vs WASHINGTON (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PITTSBURGH (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: CALGARY vs COLUMBUS (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: CALGARY vs COLUMBUS (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: DETROIT vs BOSTON (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: NY ISLANDERS vs WINNIPEG (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs NASHVILLE (NHL)
+2026-01-14 06:05:45,365 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs NASHVILLE (NHL)
+2026-01-14 06:05:45,366 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-14 06:05:45,369 - M3U8Parser - INFO - Parsed 20 events from playlist
+2026-01-14 06:05:45,374 - M3U8Importer - INFO - Same event found, adding alternate source: NBA T vs Canada (007 USA: NBA 01 / SUNS @ HEAT 6:30PM - HAWKS @ LAKERS 9:30PM - NBA TV Canada)
+2026-01-14 06:05:45,376 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,377 - M3U8Importer - INFO - Skipping duplicate: NBA T vs Canada
+2026-01-14 06:05:45,377 - M3U8Importer - INFO - Same event found, adding alternate source: SUNS vs HEAT (007 USA: NBA 01 / SUNS @ HEAT - 6:30PM - Fanduel Sun)
+2026-01-14 06:05:45,380 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,380 - M3U8Importer - INFO - Skipping duplicate: SUNS vs HEAT
+2026-01-14 06:05:45,380 - M3U8Importer - INFO - Same event found, adding alternate source: BULLS vs ROCKETS (007 USA: NBA 02 / BULLS @ ROCKETS - 7:00PM - NBCS Chicago)
+2026-01-14 06:05:45,383 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,383 - M3U8Importer - INFO - Skipping duplicate: BULLS vs ROCKETS
+2026-01-14 06:05:45,383 - M3U8Importer - INFO - Same event found, adding alternate source: NUGGETS vs PELICANS (007 USA: NBA 03 / NUGGETS @ PELICANS - 7:00PM - Altitude Denver)
+2026-01-14 06:05:45,386 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,386 - M3U8Importer - INFO - Skipping duplicate: NUGGETS vs PELICANS
+2026-01-14 06:05:45,387 - M3U8Importer - INFO - Same event found, adding alternate source: SPURS vs THUNDER (007 USA: NBA 04 / SPURS @ THUNDER - 7:00PM - NBC NY)
+2026-01-14 06:05:45,390 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,390 - M3U8Importer - INFO - Skipping duplicate: SPURS vs THUNDER
+2026-01-14 06:05:45,390 - M3U8Importer - INFO - Same event found, adding alternate source: SPURS vs THUNDER (007 USA: NBA 04 / SPURS @ THUNDER - 7:00PM - NBA PASS)
+2026-01-14 06:05:45,394 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,394 - M3U8Importer - INFO - Skipping duplicate: SPURS vs THUNDER
+2026-01-14 06:05:45,395 - M3U8Importer - INFO - Same event found, adding alternate source: TIMBERWOLVES vs BUCKS (007 USA: NBA 05 / TIMBERWOLVES @ BUCKS - 7:00PM - NBA PASS)
+2026-01-14 06:05:45,398 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,398 - M3U8Importer - INFO - Skipping duplicate: TIMBERWOLVES vs BUCKS
+2026-01-14 06:05:45,398 - M3U8Importer - INFO - Same event found, adding alternate source: TIMBERWOLVES vs BUCKS (007 USA: NBA 05 / TIMBERWOLVES @ BUCKS - 7:00PM - Fanduel Wisconsin)
+2026-01-14 06:05:45,401 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,401 - M3U8Importer - INFO - Skipping duplicate: TIMBERWOLVES vs BUCKS
+2026-01-14 06:05:45,401 - M3U8Importer - INFO - Same event found, adding alternate source: HAWKS vs LAKERS (007 USA: NBA 06 / HAWKS @ LAKERS - 9:30PM - Spectrum)
+2026-01-14 06:05:45,406 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,406 - M3U8Importer - INFO - Skipping duplicate: HAWKS vs LAKERS
+2026-01-14 06:05:45,406 - M3U8Importer - INFO - Same event found, adding alternate source: HAWKS vs LAKERS (007 USA: NBA 06 / HAWKS @ LAKERS - 9:30PM - Fanduel Georgia)
+2026-01-14 06:05:45,411 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,411 - M3U8Importer - INFO - Skipping duplicate: HAWKS vs LAKERS
+2026-01-14 06:05:45,411 - M3U8Importer - INFO - Same event found, adding alternate source: BLAZERS vs WARRIORS (007 USA: NBA 07 / BLAZERS @ WARRIORS - 10:00PM - NBCS Bay Area)
+2026-01-14 06:05:45,414 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,415 - M3U8Importer - INFO - Skipping duplicate: BLAZERS vs WARRIORS
+2026-01-14 06:05:45,415 - M3U8Importer - INFO - Same event found, adding alternate source: BLAZERS vs WARRIORS (007 USA: NBA 07 / BLAZERS @ WARRIORS - 10:00PM - SN 1)
+2026-01-14 06:05:45,418 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,418 - M3U8Importer - INFO - Skipping duplicate: BLAZERS vs WARRIORS
+2026-01-14 06:05:45,418 - M3U8Importer - INFO - Same event found, adding alternate source: MONTREAL vs WASHINGTON (008 USA: NHL 02 / MONTREAL @ WASHINGTON - 6:00PM - TSN 2)
+2026-01-14 06:05:45,421 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,422 - M3U8Importer - INFO - Skipping duplicate: MONTREAL vs WASHINGTON
+2026-01-14 06:05:45,422 - M3U8Importer - INFO - Same event found, adding alternate source: TAMPA BAY vs PITTSBURGH (008 USA: NHL 03 / TAMPA BAY @ PITTSBURGH - 6:00PM - ATT Pittsburgh)
+2026-01-14 06:05:45,425 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,425 - M3U8Importer - INFO - Skipping duplicate: TAMPA BAY vs PITTSBURGH
+2026-01-14 06:05:45,425 - M3U8Importer - INFO - Same event found, adding alternate source: CALGARY vs COLUMBUS (008 USA: NHL 04 / CALGARY @ COLUMBUS - 6:00PM - SportsNet West)
+2026-01-14 06:05:45,428 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,428 - M3U8Importer - INFO - Skipping duplicate: CALGARY vs COLUMBUS
+2026-01-14 06:05:45,429 - M3U8Importer - INFO - Same event found, adding alternate source: CALGARY vs COLUMBUS (008 USA: NHL 04 / CALGARY @ COLUMBUS - 6:00PM - Fanduel Cincinnati)
+2026-01-14 06:05:45,432 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,432 - M3U8Importer - INFO - Skipping duplicate: CALGARY vs COLUMBUS
+2026-01-14 06:05:45,432 - M3U8Importer - INFO - Same event found, adding alternate source: DETROIT vs BOSTON (008 USA: NHL 05 / DETROIT @ BOSTON - 6:30PM - NESN Boston)
+2026-01-14 06:05:45,435 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,435 - M3U8Importer - INFO - Skipping duplicate: DETROIT vs BOSTON
+2026-01-14 06:05:45,435 - M3U8Importer - INFO - Same event found, adding alternate source: NY ISLANDERS vs WINNIPEG (008 USA: NHL 06 / NY ISLANDERS @ WINNIPEG - 7:00PM - MSG +)
+2026-01-14 06:05:45,438 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,438 - M3U8Importer - INFO - Skipping duplicate: NY ISLANDERS vs WINNIPEG
+2026-01-14 06:05:45,438 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs NASHVILLE (008 USA: NHL 07 / EDMONTON @ NASHVILLE - 7:00PM - Fanduel South)
+2026-01-14 06:05:45,441 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,441 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs NASHVILLE
+2026-01-14 06:05:45,441 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs NASHVILLE (008 USA: NHL 07 / EDMONTON @ NASHVILLE - 7:00PM - SN Ontario)
+2026-01-14 06:05:45,444 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:05:45,444 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs NASHVILLE
+2026-01-14 06:05:45,444 - M3U8Importer - INFO - Import complete: 0 imported, 20 duplicates, 0 alternate sources, 0 errors
+2026-01-14 06:05:45,445 - DailyImporter - INFO - Import completed:
+2026-01-14 06:05:45,445 - DailyImporter - INFO -   Parsed:     20
+2026-01-14 06:05:45,445 - DailyImporter - INFO -   Imported:   0
+2026-01-14 06:05:45,445 - DailyImporter - INFO -   Duplicates: 20
+2026-01-14 06:05:45,445 - DailyImporter - INFO -   Errors:     0
+2026-01-14 06:05:45,445 - DailyImporter - INFO - Service started. Running schedule...
+2026-01-14 06:05:48,917 - DailyImporter - INFO - Received signal 15, shutting down...
+2026-01-14 06:06:45,445 - DailyImporter - INFO - Service stopped
+2026-01-14 06:06:45,620 - DailyImporter - INFO - Starting daily import service...
+2026-01-14 06:06:45,621 - DailyImporter - INFO - Scheduling daily import at 06:00
+2026-01-14 06:06:45,622 - DailyImporter - INFO - Running initial import...
+2026-01-14 06:06:45,622 - DailyImporter - INFO - ============================================================
+2026-01-14 06:06:45,622 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-14 06:06:45,622 - DailyImporter - INFO - ============================================================
+2026-01-14 06:06:45,622 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-14 06:06:45,622 - DailyImporter - INFO - Auto-approve: False
+2026-01-14 06:06:45,622 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-14 06:06:48,364 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: LIGA MX / NECAXA vs MONTERREY 7:00PM - JUAREZ vs CHIVAS 9:00PM - Azteca 7
+2026-01-14 06:06:48,365 - M3U8Parser - WARNING - Could not extract teams from: 001 LAT: LIGA MX / PACHUCA vs LEON 7:00PM - JUAREZ vs CHIVAS 9:00PM - FOX One
+2026-01-14 06:06:48,365 - M3U8Parser - WARNING - Could not extract teams from: 004 MEX: Bundesliga / Wolfsburg vs St Pauli 11:30AM - Colonia vs Bayern 1:30PM - SKY
+2026-01-14 06:06:48,365 - M3U8Parser - WARNING - Could not extract teams from: 005 USA: Serie A / Napoli vs Parma 11:30AM - Inter vs Lecce 1:45PM - Golazo
+2026-01-14 06:06:48,366 - M3U8Parser - WARNING - Could not extract teams from: 007 USA: NBA TV HD
+2026-01-14 06:06:48,370 - M3U8Parser - INFO - ✓ Parsed event: NBA T vs Canada (NBA)
+2026-01-14 06:06:48,370 - M3U8Parser - INFO - ✓ Parsed event: SUNS vs HEAT (NBA)
+2026-01-14 06:06:48,370 - M3U8Parser - INFO - ✓ Parsed event: BULLS vs ROCKETS (NBA)
+2026-01-14 06:06:48,370 - M3U8Parser - INFO - ✓ Parsed event: NUGGETS vs PELICANS (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: SPURS vs THUNDER (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: SPURS vs THUNDER (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: TIMBERWOLVES vs BUCKS (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: TIMBERWOLVES vs BUCKS (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: HAWKS vs LAKERS (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: HAWKS vs LAKERS (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: BLAZERS vs WARRIORS (NBA)
+2026-01-14 06:06:48,371 - M3U8Parser - INFO - ✓ Parsed event: BLAZERS vs WARRIORS (NBA)
+2026-01-14 06:06:48,372 - M3U8Parser - WARNING - Could not extract teams from: 008 USA: NHL 01 / VANCOUVER @ OTTAWA 6:00PM - DALLAS @ ANAHEIM 9:00PM - SN Pacific
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: MONTREAL vs WASHINGTON (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: TAMPA BAY vs PITTSBURGH (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: CALGARY vs COLUMBUS (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: CALGARY vs COLUMBUS (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: DETROIT vs BOSTON (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: NY ISLANDERS vs WINNIPEG (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs NASHVILLE (NHL)
+2026-01-14 06:06:48,372 - M3U8Parser - INFO - ✓ Parsed event: EDMONTON vs NASHVILLE (NHL)
+2026-01-14 06:06:48,373 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-14 06:06:48,377 - M3U8Parser - INFO - Parsed 20 events from playlist
+2026-01-14 06:06:48,382 - M3U8Importer - INFO - Same event found, adding alternate source: NBA T vs Canada (007 USA: NBA 01 / SUNS @ HEAT 6:30PM - HAWKS @ LAKERS 9:30PM - NBA TV Canada)
+2026-01-14 06:06:48,386 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,386 - M3U8Importer - INFO - Skipping duplicate: NBA T vs Canada
+2026-01-14 06:06:48,386 - M3U8Importer - INFO - Same event found, adding alternate source: SUNS vs HEAT (007 USA: NBA 01 / SUNS @ HEAT - 6:30PM - Fanduel Sun)
+2026-01-14 06:06:48,389 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,390 - M3U8Importer - INFO - Skipping duplicate: SUNS vs HEAT
+2026-01-14 06:06:48,390 - M3U8Importer - INFO - Same event found, adding alternate source: BULLS vs ROCKETS (007 USA: NBA 02 / BULLS @ ROCKETS - 7:00PM - NBCS Chicago)
+2026-01-14 06:06:48,393 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,393 - M3U8Importer - INFO - Skipping duplicate: BULLS vs ROCKETS
+2026-01-14 06:06:48,393 - M3U8Importer - INFO - Same event found, adding alternate source: NUGGETS vs PELICANS (007 USA: NBA 03 / NUGGETS @ PELICANS - 7:00PM - Altitude Denver)
+2026-01-14 06:06:48,396 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,397 - M3U8Importer - INFO - Skipping duplicate: NUGGETS vs PELICANS
+2026-01-14 06:06:48,397 - M3U8Importer - INFO - Same event found, adding alternate source: SPURS vs THUNDER (007 USA: NBA 04 / SPURS @ THUNDER - 7:00PM - NBC NY)
+2026-01-14 06:06:48,400 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,400 - M3U8Importer - INFO - Skipping duplicate: SPURS vs THUNDER
+2026-01-14 06:06:48,400 - M3U8Importer - INFO - Same event found, adding alternate source: SPURS vs THUNDER (007 USA: NBA 04 / SPURS @ THUNDER - 7:00PM - NBA PASS)
+2026-01-14 06:06:48,403 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,404 - M3U8Importer - INFO - Skipping duplicate: SPURS vs THUNDER
+2026-01-14 06:06:48,404 - M3U8Importer - INFO - Same event found, adding alternate source: TIMBERWOLVES vs BUCKS (007 USA: NBA 05 / TIMBERWOLVES @ BUCKS - 7:00PM - NBA PASS)
+2026-01-14 06:06:48,407 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,407 - M3U8Importer - INFO - Skipping duplicate: TIMBERWOLVES vs BUCKS
+2026-01-14 06:06:48,407 - M3U8Importer - INFO - Same event found, adding alternate source: TIMBERWOLVES vs BUCKS (007 USA: NBA 05 / TIMBERWOLVES @ BUCKS - 7:00PM - Fanduel Wisconsin)
+2026-01-14 06:06:48,411 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,412 - M3U8Importer - INFO - Skipping duplicate: TIMBERWOLVES vs BUCKS
+2026-01-14 06:06:48,412 - M3U8Importer - INFO - Same event found, adding alternate source: HAWKS vs LAKERS (007 USA: NBA 06 / HAWKS @ LAKERS - 9:30PM - Spectrum)
+2026-01-14 06:06:48,415 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,415 - M3U8Importer - INFO - Skipping duplicate: HAWKS vs LAKERS
+2026-01-14 06:06:48,416 - M3U8Importer - INFO - Same event found, adding alternate source: HAWKS vs LAKERS (007 USA: NBA 06 / HAWKS @ LAKERS - 9:30PM - Fanduel Georgia)
+2026-01-14 06:06:48,420 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,420 - M3U8Importer - INFO - Skipping duplicate: HAWKS vs LAKERS
+2026-01-14 06:06:48,420 - M3U8Importer - INFO - Same event found, adding alternate source: BLAZERS vs WARRIORS (007 USA: NBA 07 / BLAZERS @ WARRIORS - 10:00PM - NBCS Bay Area)
+2026-01-14 06:06:48,423 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,423 - M3U8Importer - INFO - Skipping duplicate: BLAZERS vs WARRIORS
+2026-01-14 06:06:48,423 - M3U8Importer - INFO - Same event found, adding alternate source: BLAZERS vs WARRIORS (007 USA: NBA 07 / BLAZERS @ WARRIORS - 10:00PM - SN 1)
+2026-01-14 06:06:48,428 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,428 - M3U8Importer - INFO - Skipping duplicate: BLAZERS vs WARRIORS
+2026-01-14 06:06:48,428 - M3U8Importer - INFO - Same event found, adding alternate source: MONTREAL vs WASHINGTON (008 USA: NHL 02 / MONTREAL @ WASHINGTON - 6:00PM - TSN 2)
+2026-01-14 06:06:48,431 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,432 - M3U8Importer - INFO - Skipping duplicate: MONTREAL vs WASHINGTON
+2026-01-14 06:06:48,432 - M3U8Importer - INFO - Same event found, adding alternate source: TAMPA BAY vs PITTSBURGH (008 USA: NHL 03 / TAMPA BAY @ PITTSBURGH - 6:00PM - ATT Pittsburgh)
+2026-01-14 06:06:48,436 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,436 - M3U8Importer - INFO - Skipping duplicate: TAMPA BAY vs PITTSBURGH
+2026-01-14 06:06:48,436 - M3U8Importer - INFO - Same event found, adding alternate source: CALGARY vs COLUMBUS (008 USA: NHL 04 / CALGARY @ COLUMBUS - 6:00PM - SportsNet West)
+2026-01-14 06:06:48,440 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,440 - M3U8Importer - INFO - Skipping duplicate: CALGARY vs COLUMBUS
+2026-01-14 06:06:48,440 - M3U8Importer - INFO - Same event found, adding alternate source: CALGARY vs COLUMBUS (008 USA: NHL 04 / CALGARY @ COLUMBUS - 6:00PM - Fanduel Cincinnati)
+2026-01-14 06:06:48,444 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,444 - M3U8Importer - INFO - Skipping duplicate: CALGARY vs COLUMBUS
+2026-01-14 06:06:48,444 - M3U8Importer - INFO - Same event found, adding alternate source: DETROIT vs BOSTON (008 USA: NHL 05 / DETROIT @ BOSTON - 6:30PM - NESN Boston)
+2026-01-14 06:06:48,448 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,448 - M3U8Importer - INFO - Skipping duplicate: DETROIT vs BOSTON
+2026-01-14 06:06:48,448 - M3U8Importer - INFO - Same event found, adding alternate source: NY ISLANDERS vs WINNIPEG (008 USA: NHL 06 / NY ISLANDERS @ WINNIPEG - 7:00PM - MSG +)
+2026-01-14 06:06:48,452 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,452 - M3U8Importer - INFO - Skipping duplicate: NY ISLANDERS vs WINNIPEG
+2026-01-14 06:06:48,452 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs NASHVILLE (008 USA: NHL 07 / EDMONTON @ NASHVILLE - 7:00PM - Fanduel South)
+2026-01-14 06:06:48,455 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,456 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs NASHVILLE
+2026-01-14 06:06:48,456 - M3U8Importer - INFO - Same event found, adding alternate source: EDMONTON vs NASHVILLE (008 USA: NHL 07 / EDMONTON @ NASHVILLE - 7:00PM - SN Ontario)
+2026-01-14 06:06:48,459 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-14 06:06:48,459 - M3U8Importer - INFO - Skipping duplicate: EDMONTON vs NASHVILLE
+2026-01-14 06:06:48,459 - M3U8Importer - INFO - Import complete: 0 imported, 20 duplicates, 0 alternate sources, 0 errors
+2026-01-14 06:06:48,460 - DailyImporter - INFO - Import completed:
+2026-01-14 06:06:48,460 - DailyImporter - INFO -   Parsed:     20
+2026-01-14 06:06:48,460 - DailyImporter - INFO -   Imported:   0
+2026-01-14 06:06:48,460 - DailyImporter - INFO -   Duplicates: 20
+2026-01-14 06:06:48,460 - DailyImporter - INFO -   Errors:     0
+2026-01-14 06:06:48,460 - DailyImporter - INFO - Service started. Running schedule...
+2026-01-15 06:00:48,839 - DailyImporter - INFO - ============================================================
+2026-01-15 06:00:48,841 - DailyImporter - INFO - STARTING DAILY M3U8 IMPORT
+2026-01-15 06:00:48,841 - DailyImporter - INFO - ============================================================
+2026-01-15 06:00:48,841 - DailyImporter - INFO - URL: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-15 06:00:48,841 - DailyImporter - INFO - Auto-approve: False
+2026-01-15 06:00:48,841 - M3U8Importer - INFO - Starting import from: http://192.151.145.66/RokuTV/roku.php?list=live
+2026-01-15 06:00:54,928 - M3U8Parser - WARNING - Could not extract teams from: 003 MEX: Bundesliga / Augsburg vs Berlin 11:30AM - SKY
+2026-01-15 06:00:54,928 - M3U8Parser - WARNING - Could not extract teams from: 004 USA: Serie A / Verona vs Bolonia 11:30AM - Como vs Milan 1:45PM - Golazo
+2026-01-15 06:00:54,929 - M3U8Parser - INFO - ✓ Parsed event: Tomatero vs Culiacan en Algodoneros Guasave (Sports)
+2026-01-15 06:00:54,929 - M3U8Parser - INFO - ✓ Parsed event: Charro vs Jalisco en Aguilas Mexicalli (Sports)
+2026-01-15 06:00:54,929 - M3U8Parser - WARNING - Could not extract teams from: 009 USA: NBA TV HD
+2026-01-15 06:00:54,929 - M3U8Parser - INFO - ✓ Parsed event: RAPTORS vs PACERS (NBA)
+2026-01-15 06:00:54,929 - M3U8Parser - INFO - ✓ Parsed event: RAPTORS vs PACERS (NBA)
+2026-01-15 06:00:54,929 - M3U8Parser - INFO - ✓ Parsed event: NBC vs Philadelphia (NBA)
+2026-01-15 06:00:54,929 - M3U8Parser - INFO - ✓ Parsed event: PM en E vs panol (NBA)
+2026-01-15 06:00:54,929 - M3U8Parser - WARNING - Could not extract teams from: 009 USA: NBA 02 / CAVALIERS @ 76ERS 6:00PM - NUGGETS @ MAVERICKS 8:30PM - SN 1
+2026-01-15 06:00:54,930 - M3U8Parser - INFO - ✓ Parsed event: JAZZ vs BULLS (NBA)
+2026-01-15 06:00:54,930 - M3U8Parser - INFO - ✓ Parsed event: NETS vs PELICANS (NBA)
+2026-01-15 06:00:54,930 - M3U8Parser - INFO - ✓ Parsed event: NBA T vs Canada (NBA)
+2026-01-15 06:00:54,930 - M3U8Parser - INFO - ✓ Parsed event: NUGGETS vs MAVERICKS (NBA)
+2026-01-15 06:00:54,930 - M3U8Parser - INFO - ✓ Parsed event: KNICKS vs KINGS (NBA)
+2026-01-15 06:00:54,930 - M3U8Parser - INFO - ✓ Parsed event: WIZARDS vs CLIPPERS (NBA)
+2026-01-15 06:00:54,931 - M3U8Parser - INFO - ✓ Parsed event: SEATTLE vs NEW JERSEY (NHL)
+2026-01-15 06:00:54,931 - M3U8Parser - WARNING - Could not extract teams from: 010 USA: NHL 02 / PHILADELPHIA @ BUFFALO 6:30PM - VEGAS @ LA KINGS 9:00PM - TNT HD
+2026-01-15 06:00:54,931 - M3U8Parser - INFO - ✓ Parsed event: OTTAWA vs NY RANGERS (NHL)
+2026-01-15 06:00:54,931 - M3U8Parser - INFO - ✓ Parsed event: OTTAWA vs NY RANGERS (NHL)
+2026-01-15 06:00:54,931 - M3U8Parser - INFO - ✓ Parsed event: VEGAS vs LA KINGS (NHL)
+2026-01-15 06:00:54,931 - M3U8Parser - INFO - ✓ Parsed event: VEGAS vs LA KINGS (NHL)
+2026-01-15 06:00:54,932 - M3U8Parser - WARNING - Could not extract teams from: 110 USA: Telemundo 47 / Dinastia Casillas 8:00PM - Lejos de Ti 9:00PM - Telemundo NY
+2026-01-15 06:00:54,935 - M3U8Parser - INFO - Parsed 17 events from playlist
+2026-01-15 06:00:54,945 - M3U8Importer - INFO - Imported: Tomatero vs Culiacan en Algodoneros Guasave
+2026-01-15 06:00:54,950 - M3U8Importer - INFO - Imported: Charro vs Jalisco en Aguilas Mexicalli
+2026-01-15 06:00:54,956 - M3U8Importer - INFO - Imported: RAPTORS vs PACERS
+2026-01-15 06:00:54,956 - M3U8Importer - INFO - Same event found, adding alternate source: RAPTORS vs PACERS (009 USA: NBA 01 / RAPTORS @ PACERS - 6:00PM - Fanduel Indiana)
+2026-01-15 06:00:54,959 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-15 06:00:54,959 - M3U8Importer - INFO - Skipping duplicate: RAPTORS vs PACERS
+2026-01-15 06:00:54,965 - M3U8Importer - INFO - Imported: NBC vs Philadelphia
+2026-01-15 06:00:54,970 - M3U8Importer - INFO - Imported: PM en E vs panol
+2026-01-15 06:00:54,975 - M3U8Importer - INFO - Imported: JAZZ vs BULLS
+2026-01-15 06:00:54,980 - M3U8Importer - INFO - Imported: NETS vs PELICANS
+2026-01-15 06:00:54,985 - M3U8Importer - INFO - Imported: NBA T vs Canada
+2026-01-15 06:00:54,990 - M3U8Importer - INFO - Imported: NUGGETS vs MAVERICKS
+2026-01-15 06:00:54,995 - M3U8Importer - INFO - Imported: KNICKS vs KINGS
+2026-01-15 06:00:55,001 - M3U8Importer - INFO - Imported: WIZARDS vs CLIPPERS
+2026-01-15 06:00:55,006 - M3U8Importer - INFO - Imported: SEATTLE vs NEW JERSEY
+2026-01-15 06:00:55,012 - M3U8Importer - INFO - Imported: OTTAWA vs NY RANGERS
+2026-01-15 06:00:55,013 - M3U8Importer - INFO - Same event found, adding alternate source: OTTAWA vs NY RANGERS (010 USA: NHL 03 / OTTAWA @ NY RANGERS - 6:30PM - SN Pacific)
+2026-01-15 06:00:55,016 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-15 06:00:55,016 - M3U8Importer - INFO - Skipping duplicate: OTTAWA vs NY RANGERS
+2026-01-15 06:00:55,022 - M3U8Importer - INFO - Imported: VEGAS vs LA KINGS
+2026-01-15 06:00:55,022 - M3U8Importer - INFO - Same event found, adding alternate source: VEGAS vs LA KINGS (010 USA: NHL 04 / VEGAS @ LA KINGS - 9:00PM - SN Ontario)
+2026-01-15 06:00:55,026 - M3U8Importer - ERROR - Error adding alternate source: 'NoneType' object has no attribute 'append'
+2026-01-15 06:00:55,026 - M3U8Importer - INFO - Skipping duplicate: VEGAS vs LA KINGS
+2026-01-15 06:00:55,027 - M3U8Importer - INFO - Import complete: 14 imported, 3 duplicates, 0 alternate sources, 0 errors
+2026-01-15 06:00:55,027 - DailyImporter - INFO - Import completed:
+2026-01-15 06:00:55,027 - DailyImporter - INFO -   Parsed:     17
+2026-01-15 06:00:55,027 - DailyImporter - INFO -   Imported:   14
+2026-01-15 06:00:55,027 - DailyImporter - INFO -   Duplicates: 3
+2026-01-15 06:00:55,027 - DailyImporter - INFO -   Errors:     0
+2026-01-15 06:00:55,027 - DailyImporter - INFO -   Event IDs: [1768453254942, 1768453254948, 1768453254953, 1768453254961, 1768453254967, 1768453254972, 1768453254977, 1768453254982, 1768453254987, 1768453254992, 1768453254997, 1768453255003, 1768453255009, 1768453255019]

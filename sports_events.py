@@ -46,14 +46,23 @@ class SportsEvent:
     event_time: str = ""  # ISO format datetime
     stream_url: str = ""
     backup_urls: List[str] = None
+    alternate_sources: List[Dict[str, str]] = None  # Multiple sources with channel info
     status: str = EventStatus.PENDING.value
     stream_id: Optional[int] = None
     category_id: Optional[int] = None
+    server_id: Optional[int] = None  # Server to assign stream to
+    bouquet_id: Optional[int] = None  # Bouquet to add stream to
     quality: str = "HD"
     language: str = "es"
     created_at: str = ""
     approved_by: Optional[str] = None
     notes: str = ""
+    
+    def __post_init__(self):
+        if self.backup_urls is None:
+            self.backup_urls = []
+        if self.alternate_sources is None:
+            self.alternate_sources = []
     
     def __post_init__(self):
         if self.backup_urls is None:
@@ -71,8 +80,42 @@ class SportsEvent:
         return cls(**data)
     
     def get_stream_name(self) -> str:
-        """Generate stream name for XUI panel"""
-        return f"[{self.sport_type.upper()}] {self.team_home} vs {self.team_away} - {self.quality}"
+        """
+        Generate properly formatted stream name for XUI
+        Format: [LEAGUE] HH:MM TEAM_HOME vs TEAM_AWAY
+        Example: [NBA] 18:00 HORNETS vs CLIPPERS
+        """
+        # Get league name (use actual league, not sport type)
+        league = self.league.strip() if self.league else ""
+        
+        # Clean up league name - remove numbers and extra words
+        league = re.sub(r'\s*\d+\s*$', '', league).strip()
+        league = re.sub(r'\s*(HD|SD|4K)$', '', league, flags=re.IGNORECASE).strip()
+        
+        # If league is too generic or empty, use sport type mapping
+        if not league or league.lower() in ['sports', 'sport', 'live', '']:
+            sport_map = {
+                'basketball': 'NBA',
+                'football': 'NFL',
+                'soccer': 'SOCCER',
+                'hockey': 'NHL',
+                'baseball': 'MLB',
+                'mma': 'UFC',
+                'boxing': 'BOX',
+                'tennis': 'TENNIS'
+            }
+            league = sport_map.get(self.sport_type.lower(), self.sport_type.upper())
+        
+        # Get time in HH:MM format
+        time_str = "TBA"
+        try:
+            event_dt = datetime.fromisoformat(self.event_time)
+            time_str = event_dt.strftime("%H:%M")
+        except:
+            pass
+        
+        # Build name: [LEAGUE] HH:MM TEAM1 vs TEAM2
+        return f"[{league}] {time_str} {self.team_home.upper()} vs {self.team_away.upper()}"
     
     def is_live_now(self) -> bool:
         """Check if event should be live now"""
@@ -108,7 +151,9 @@ class SportsEventManager:
         self.monitor = StreamMonitor(xui_client)
         self.storage_file = storage_file
         self.events: Dict[int, SportsEvent] = {}
-        self.next_event_id = 1
+        # Use Unix timestamp like XUI does (seconds since epoch)
+        import time
+        self.next_event_id = int(time.time())
         
         self.logger = logging.getLogger('SportsEventManager')
         
@@ -149,6 +194,7 @@ class SportsEventManager:
     
     def load_events(self):
         """Load events from storage"""
+        import time
         try:
             with open(self.storage_file, 'r', encoding='utf-8') as f:
                 data = json.load(f)
@@ -156,12 +202,18 @@ class SportsEventManager:
                     int(k): SportsEvent.from_dict(v) 
                     for k, v in data.get('events', {}).items()
                 }
-                self.next_event_id = data.get('next_id', 1)
+                # Always use current Unix timestamp
+                saved_next_id = data.get('next_id', int(time.time()))
+                current_timestamp = int(time.time())
+                # Use the larger of saved or current timestamp
+                self.next_event_id = max(saved_next_id, current_timestamp)
             self.logger.info(f"Loaded {len(self.events)} events from storage")
         except FileNotFoundError:
             self.logger.info("No existing events file, starting fresh")
+            self.next_event_id = int(time.time())
         except Exception as e:
             self.logger.error(f"Error loading events: {str(e)}")
+            self.next_event_id = int(time.time())
     
     def save_events(self):
         """Save events to storage"""
@@ -179,17 +231,30 @@ class SportsEventManager:
     
     def add_event(self, event: SportsEvent) -> int:
         """
-        Add new event
+        Add new event with XUI-style ID that is guaranteed unique
         
         Returns:
-            Event ID
+            Event ID (Unix timestamp with microseconds to avoid collisions)
         """
-        event.id = self.next_event_id
+        # Use Unix timestamp with microseconds to ensure uniqueness
+        import time
+        
+        # Get timestamp with microseconds
+        timestamp = time.time()
+        # Convert to integer with microseconds (13 digits instead of 10)
+        # Example: 1768275582.123456 -> 1768275582123
+        event_id = int(timestamp * 1000)
+        
+        # Extra safety: if ID already exists, increment
+        while event_id in self.events:
+            event_id += 1
+        
+        event.id = event_id
         event.status = EventStatus.PENDING.value
         event.created_at = datetime.now().isoformat()
         
         self.events[event.id] = event
-        self.next_event_id += 1
+        self.next_event_id = event_id + 1
         
         self.save_events()
         self.logger.info(f"Added event {event.id}: {event.title}")
@@ -217,19 +282,41 @@ class SportsEventManager:
             return False
         
         # Get category for sport type
-        category_id = self.sports_categories.get(event.sport_type, 1)
+        category_id = 1309  # Force test_events category
+        
+        # Assign default server if not specified (Server #1 = Main Server)
+        if not event.server_id:
+            event.server_id = 1
+            self.logger.info(f"Assigning default server ID: 1 (Main Server)")
+
+            # Assign default bouquet if not specified
+            if not event.bouquet_id:
+                event.bouquet_id = 21
+                self.logger.info(f"Assigning default bouquet ID: 21")
         
         # Create stream in XUI panel
         stream_name = event.get_stream_name()
         icon = self._get_sport_icon(event.sport_type)
         
-        stream = self.client.create_stream(
-            name=stream_name,
-            source=event.stream_url,
-            category_id=category_id,
-            icon=icon,
-            notes=f"Event: {event.title} | {event.team_home} vs {event.team_away}"
-        )
+        # Prepare stream creation parameters
+        # xui_client will handle converting to stream_source[] array format
+        stream_params = {
+            'name': stream_name,
+            'source': event.stream_url,  # Just pass the URL, xui_client handles array format
+            'category_id': category_id,
+            'icon': icon,
+            'server_id': event.server_id,  # Always include server
+            'notes': f"Event: {event.title} | {event.team_home} vs {event.team_away}"
+        }
+        
+        # Add bouquet_id if specified
+        if event.bouquet_id:
+            stream_params['bouquet_id'] = event.bouquet_id
+        
+        self.logger.info(f"Creating stream: {stream_name}")
+        self.logger.info(f"  Server: {event.server_id}, Source: {event.stream_url}")
+        
+        stream = self.client.create_stream(**stream_params)
         
         if not stream:
             self.logger.error(f"Failed to create stream for event {event_id}")
@@ -292,6 +379,42 @@ class SportsEventManager:
             self.logger.info(f"Stopped stream for event {event_id}")
         
         return success
+    
+    def cleanup_old_events(self, days_old: int = 7) -> int:
+        """
+        Clean up old finished events
+        
+        Args:
+            days_old: Delete events older than this many days
+            
+        Returns:
+            Number of events deleted
+        """
+        from datetime import datetime, timedelta
+        
+        cutoff_date = datetime.now() - timedelta(days=days_old)
+        to_delete = []
+        
+        for event_id, event in self.events.items():
+            # Only delete finished, denied, or error events
+            if event.status not in [EventStatus.FINISHED.value, EventStatus.DENIED.value, EventStatus.ERROR.value]:
+                continue
+            
+            try:
+                event_time = datetime.fromisoformat(event.event_time)
+                if event_time < cutoff_date:
+                    to_delete.append(event_id)
+            except:
+                continue
+        
+        for event_id in to_delete:
+            del self.events[event_id]
+        
+        if to_delete:
+            self.save_events()
+            self.logger.info(f"Cleaned up {len(to_delete)} old events")
+        
+        return len(to_delete)
     
     def get_pending_events(self) -> List[SportsEvent]:
         """Get all pending events"""

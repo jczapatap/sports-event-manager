@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""
+XUI.ONE API Client Library
+Complete client for managing streams, events, and monitoring
+"""
+
+import requests
+import json
+import logging
+from datetime import datetime, timedelta
+from typing import Dict, List, Optional, Any
+import urllib3
+
+# Disable SSL warnings
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+class XUIClient:
+    """Main API client for XUI.ONE panel"""
+    
+    def __init__(self, base_url: str, api_key: str, verify_ssl: bool = False):
+        """
+        Initialize XUI client
+        
+        Args:
+            base_url: Base URL with access code (e.g., https://domain.com/accesscode/)
+            api_key: API key for authentication
+            verify_ssl: Whether to verify SSL certificates
+        """
+        self.base_url = base_url.rstrip('/') + '/'
+        self.api_key = api_key
+        self.verify_ssl = verify_ssl
+        self.session = requests.Session()
+        self.session.verify = verify_ssl
+        
+        # Setup logging
+        self.logger = logging.getLogger('XUIClient')
+    
+    def _make_request(self, action: str, method: str = "GET", 
+                     data: Optional[Dict] = None, 
+                     params: Optional[Dict] = None) -> Dict[str, Any]:
+        """
+        Make API request
+        
+        Args:
+            action: API action name
+            method: HTTP method (GET/POST)
+            data: POST data
+            params: Additional query parameters
+            
+        Returns:
+            Response dictionary
+        """
+        url_params = {'api_key': self.api_key, 'action': action}
+        if params:
+            url_params.update(params)
+        
+        url = f"{self.base_url}"
+        
+        try:
+            if method.upper() == "GET":
+                response = self.session.get(url, params=url_params, timeout=30)
+            else:
+                response = self.session.post(url, params=url_params, data=data, timeout=30)
+            
+            response.raise_for_status()
+            
+            try:
+                result = response.json()
+                return result
+            except json.JSONDecodeError:
+                return {
+                    'status': 'STATUS_ERROR',
+                    'error': 'Invalid JSON response',
+                    'raw': response.text[:500]
+                }
+                
+        except requests.exceptions.RequestException as e:
+            self.logger.error(f"API request failed: {str(e)}")
+            return {
+                'status': 'STATUS_ERROR',
+                'error': str(e)
+            }
+    
+    def _check_response(self, response: Dict) -> bool:
+        """Check if API response was successful"""
+        return response.get('status') == 'STATUS_SUCCESS'
+    
+    # ==================== STREAM MANAGEMENT ====================
+    
+    def get_streams(self, category_id: Optional[int] = None) -> List[Dict]:
+        """Get all streams or filter by category"""
+        response = self._make_request('get_streams')
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            streams = response
+        elif self._check_response(response):
+            streams = response.get('data', [])
+        else:
+            return []
+        
+        if category_id:
+            streams = [s for s in streams if s.get('category_id') == str(category_id)]
+        return streams
+    
+    def get_stream(self, stream_id: int) -> Optional[Dict]:
+        """Get specific stream details"""
+        response = self._make_request('get_stream', params={'id': stream_id})
+        if self._check_response(response):
+            return response.get('data', {})
+        return None
+    
+    def create_stream(self, name: str, source: str, category_id: int = 1, 
+                     icon: Optional[str] = None, **kwargs) -> Optional[Dict]:
+        """
+        Create new stream
+        
+        Args:
+            name: Stream display name
+            source: Stream source URL
+            category_id: Category ID
+            icon: Icon URL
+            **kwargs: Additional stream parameters
+            
+        Returns:
+            Created stream data or None
+        """
+        data = {
+            'stream_display_name': name,
+            'stream_source': source,
+            'category_id': category_id,
+        }
+        
+        if icon:
+            data['stream_icon'] = icon
+        
+        # Add any additional parameters
+        data.update(kwargs)
+        
+        response = self._make_request('create_stream', method='POST', data=data)
+        if self._check_response(response):
+            return response.get('data', {})
+        return None
+    
+    def edit_stream(self, stream_id: int, **kwargs) -> bool:
+        """
+        Edit existing stream
+        
+        Args:
+            stream_id: Stream ID
+            **kwargs: Stream parameters to update
+            
+        Returns:
+            True if successful
+        """
+        data = {'id': stream_id}
+        data.update(kwargs)
+        
+        response = self._make_request('edit_stream', method='POST', data=data)
+        return self._check_response(response)
+    
+    def delete_stream(self, stream_id: int) -> bool:
+        """Delete stream"""
+        response = self._make_request('delete_stream', method='POST', 
+                                      data={'id': stream_id})
+        return self._check_response(response)
+    
+    def start_stream(self, stream_id: int) -> bool:
+        """Start stream encoding"""
+        response = self._make_request('start_stream', method='POST', 
+                                      data={'id': stream_id})
+        return self._check_response(response)
+    
+    def stop_stream(self, stream_id: int) -> bool:
+        """Stop stream encoding"""
+        response = self._make_request('stop_stream', method='POST', 
+                                      data={'id': stream_id})
+        return self._check_response(response)
+    
+    # ==================== CATEGORY MANAGEMENT ====================
+    
+    def get_categories(self, category_type: Optional[str] = None) -> List[Dict]:
+        """
+        Get categories
+        
+        Args:
+            category_type: Filter by type (e.g., 'live', 'movie', 'series')
+        """
+        response = self._make_request('get_categories')
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            categories = response
+        elif self._check_response(response):
+            categories = response.get('data', [])
+        else:
+            return []
+        
+        if category_type:
+            categories = [c for c in categories if c.get('category_type') == category_type]
+        return categories
+    
+    def create_category(self, name: str, category_type: str = 'live') -> Optional[Dict]:
+        """
+        Create new category
+        
+        Args:
+            name: Category name
+            category_type: Type (live/movie/series)
+        """
+        data = {
+            'category_name': name,
+            'category_type': category_type
+        }
+        
+        response = self._make_request('create_category', method='POST', data=data)
+        if self._check_response(response):
+            return response.get('data', {})
+        return None
+    
+    # ==================== CONNECTION MONITORING ====================
+    
+    def get_live_connections(self) -> List[Dict]:
+        """Get all active live connections"""
+        response = self._make_request('live_connections')
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
+            return response.get('data', [])
+        return []
+    
+    def get_stream_connections(self, stream_id: int) -> List[Dict]:
+        """Get connections for specific stream"""
+        connections = self.get_live_connections()
+        return [c for c in connections if c.get('stream_id') == str(stream_id)]
+    
+    def kill_connection(self, connection_id: int) -> bool:
+        """Kill specific connection"""
+        response = self._make_request('kill_connection', method='POST',
+                                      data={'connection_id': connection_id})
+        return self._check_response(response)
+    
+    # ==================== LOGGING & MONITORING ====================
+    
+    def get_stream_errors(self, stream_id: Optional[int] = None) -> List[Dict]:
+        """Get stream errors/logs"""
+        response = self._make_request('stream_errors')
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            errors = response
+        elif self._check_response(response):
+            errors = response.get('data', [])
+        else:
+            return []
+        
+        if stream_id:
+            errors = [e for e in errors if e.get('stream_id') == str(stream_id)]
+        return errors
+    
+    def watch_stream_output(self, stream_id: int) -> Optional[str]:
+        """Get stream output/logs"""
+        response = self._make_request('watch_output', params={'stream_id': stream_id})
+        if self._check_response(response):
+            return response.get('data', '')
+        return None
+    
+    def get_server_stats(self, server_id: int = 1) -> Optional[Dict]:
+        """Get server statistics"""
+        response = self._make_request('get_server_stats', 
+                                      params={'server_id': server_id})
+        if self._check_response(response):
+            return response.get('data', {})
+        return None
+    
+    # ==================== USER/LINE MANAGEMENT ====================
+    
+    def get_lines(self) -> List[Dict]:
+        """Get all lines/users"""
+        response = self._make_request('get_lines')
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
+            return response.get('data', [])
+        return []
+    
+    def create_line(self, username: str, password: str, 
+                   package_id: Optional[int] = None, **kwargs) -> Optional[Dict]:
+        """
+        Create new line/user
+        
+        Args:
+            username: Username
+            password: Password
+            package_id: Package ID
+            **kwargs: Additional line parameters
+        """
+        data = {
+            'username': username,
+            'password': password,
+        }
+        
+        if package_id:
+            data['package_id'] = package_id
+        
+        data.update(kwargs)
+        
+        response = self._make_request('create_line', method='POST', data=data)
+        if self._check_response(response):
+            return response.get('data', {})
+        return None
+    
+    # ==================== PACKAGE MANAGEMENT ====================
+    
+    def get_packages(self) -> List[Dict]:
+        """Get all packages"""
+        response = self._make_request('get_packages')
+        
+        # Handle both list and object responses
+        if isinstance(response, list):
+            return response
+        elif self._check_response(response):
+            return response.get('data', [])
+        return []
+    
+    def get_package(self, package_id: int) -> Optional[Dict]:
+        """Get specific package details"""
+        packages = self.get_packages()
+        for package in packages:
+            if package.get('id') == str(package_id):
+                return package
+        return None
+
+
+class StreamMonitor:
+    """Monitor stream health and status"""
+    
+    def __init__(self, client: XUIClient):
+        self.client = client
+        self.logger = logging.getLogger('StreamMonitor')
+    
+    def check_stream_health(self, stream_id: int) -> Dict[str, Any]:
+        """
+        Check stream health
+        
+        Returns:
+            Dictionary with health status
+        """
+        stream = self.client.get_stream(stream_id)
+        if not stream:
+            return {
+                'healthy': False,
+                'status': 'not_found',
+                'message': 'Stream not found'
+            }
+        
+        # Get connections
+        connections = self.client.get_stream_connections(stream_id)
+        
+        # Get errors
+        errors = self.client.get_stream_errors(stream_id)
+        recent_errors = [e for e in errors if self._is_recent(e.get('date', ''))]
+        
+        # Determine health
+        is_running = stream.get('pid', '') != ''
+        has_errors = len(recent_errors) > 0
+        
+        health_status = {
+            'healthy': is_running and not has_errors,
+            'stream_id': stream_id,
+            'stream_name': stream.get('stream_display_name', 'Unknown'),
+            'is_running': is_running,
+            'pid': stream.get('pid', 'N/A'),
+            'connections': len(connections),
+            'recent_errors': len(recent_errors),
+            'status': 'healthy' if (is_running and not has_errors) else 'unhealthy'
+        }
+        
+        if has_errors:
+            health_status['error_details'] = recent_errors[:5]
+        
+        return health_status
+    
+    def _is_recent(self, date_str: str, hours: int = 1) -> bool:
+        """Check if date is within recent hours"""
+        try:
+            # This is a simple check, adjust based on actual date format
+            return True  # Placeholder - implement based on actual date format
+        except:
+            return False
+    
+    def monitor_all_streams(self) -> List[Dict[str, Any]]:
+        """Monitor all streams and return health report"""
+        streams = self.client.get_streams()
+        health_reports = []
+        
+        for stream in streams:
+            stream_id = int(stream.get('id', 0))
+            if stream_id:
+                health = self.check_stream_health(stream_id)
+                health_reports.append(health)
+        
+        return health_reports

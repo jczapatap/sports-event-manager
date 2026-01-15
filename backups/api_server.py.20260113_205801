@@ -1,0 +1,788 @@
+#!/usr/bin/env python3
+"""
+Sports Event Management API - FIXED VERSION
+"""
+
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+import logging
+from datetime import datetime
+import os
+import traceback
+
+from xui_client import XUIClient
+from sports_events import SportsEventManager, SportsEvent, SportType, EventStatus
+
+# Initialize Flask app
+app = Flask(__name__)
+app.static_folder = 'static'
+CORS(app)
+
+# Setup logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger('EventAPI')
+
+# Configuration
+BASE_URL = "https://89.117.75.43/rnVKrSLe/"
+API_KEY = "745A05F3D735ECBAA4B796A37D83376B"
+
+# Initialize clients
+try:
+    xui_client = XUIClient(base_url=BASE_URL, api_key=API_KEY, verify_ssl=False)
+    event_manager = SportsEventManager(xui_client, storage_file="events.json")
+    logger.info("XUI Client and Event Manager initialized successfully")
+except Exception as e:
+    logger.error(f"Failed to initialize: {str(e)}")
+    logger.error(traceback.format_exc())
+
+# ==================== EVENT ENDPOINTS ====================
+
+@app.route('/api/events', methods=['GET'])
+def get_events():
+    """Get all events with optional filtering"""
+    try:
+        status = request.args.get('status')
+        sport = request.args.get('sport')
+        
+        events = list(event_manager.events.values())
+        
+        # Filter by status
+        if status:
+            events = [e for e in events if e.status == status]
+        
+        # Filter by sport
+        if sport:
+            events = [e for e in events if e.sport_type == sport]
+        
+        # Sort by event time
+        events.sort(key=lambda e: e.event_time, reverse=True)
+        
+        return jsonify({
+            'success': True,
+            'count': len(events),
+            'events': [e.to_dict() for e in events]
+        })
+    except Exception as e:
+        logger.error(f"Error in get_events: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/pending', methods=['GET'])
+def get_pending_events():
+    """Get pending events"""
+    try:
+        events = event_manager.get_pending_events()
+        events.sort(key=lambda e: e.event_time)
+        
+        return jsonify({
+            'success': True,
+            'count': len(events),
+            'events': [e.to_dict() for e in events]
+        })
+    except Exception as e:
+        logger.error(f"Error in get_pending_events: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/live', methods=['GET'])
+def get_live_events():
+    """Get live events"""
+    try:
+        events = event_manager.get_live_events()
+        
+        return jsonify({
+            'success': True,
+            'count': len(events),
+            'events': [e.to_dict() for e in events]
+        })
+    except Exception as e:
+        logger.error(f"Error in get_live_events: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/upcoming', methods=['GET'])
+def get_upcoming_events():
+    """Get upcoming events"""
+    try:
+        hours = int(request.args.get('hours', 24))
+        events = event_manager.get_upcoming_events(hours=hours)
+        
+        return jsonify({
+            'success': True,
+            'count': len(events),
+            'events': [e.to_dict() for e in events]
+        })
+    except Exception as e:
+        logger.error(f"Error in get_upcoming_events: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>', methods=['GET'])
+def get_event(event_id):
+    """Get specific event"""
+    try:
+        event = event_manager.events.get(event_id)
+        
+        if not event:
+            return jsonify({'success': False, 'error': 'Event not found'}), 404
+        
+        return jsonify({
+            'success': True,
+            'event': event.to_dict()
+        })
+    except Exception as e:
+        logger.error(f"Error in get_event: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events', methods=['POST'])
+def create_event():
+    """Create new event"""
+    try:
+        data = request.get_json()
+        
+        # Validate required fields
+        required = ['title', 'team_home', 'team_away', 'event_time', 'stream_url']
+        for field in required:
+            if field not in data:
+                return jsonify({
+                    'success': False,
+                    'error': f'Missing required field: {field}'
+                }), 400
+        
+        # Create event
+        event = SportsEvent(
+            title=data['title'],
+            sport_type=data.get('sport_type', SportType.FOOTBALL.value),
+            league=data.get('league', ''),
+            team_home=data['team_home'],
+            team_away=data['team_away'],
+            event_time=data['event_time'],
+            stream_url=data['stream_url'],
+            backup_urls=data.get('backup_urls', []),
+            quality=data.get('quality', 'HD'),
+            language=data.get('language', 'es'),
+            notes=data.get('notes', ''),
+            server_id=data.get('server_id'),
+            bouquet_id=data.get('bouquet_id')
+        )
+        
+        event_id = event_manager.add_event(event)
+        
+        logger.info(f"Event created: ID={event_id}, Title={event.title}")
+        
+        return jsonify({
+            'success': True,
+            'event_id': event_id,
+            'message': 'Event created successfully'
+        }), 201
+        
+    except Exception as e:
+        logger.error(f"Error creating event: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>/approve', methods=['POST'])
+def approve_event(event_id):
+    """Approve event and create stream in XUI"""
+    try:
+        data = request.get_json() or {}
+        approved_by = data.get('approved_by', 'admin')
+        
+        logger.info(f"Approving event {event_id}...")
+        success = event_manager.approve_event(event_id, approved_by)
+        
+        if success:
+            event = event_manager.events.get(event_id)
+            logger.info(f"Event {event_id} approved. Stream ID: {event.stream_id if event else 'N/A'}")
+            return jsonify({
+                'success': True,
+                'message': 'Event approved and stream created',
+                'stream_id': event.stream_id if event else None
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to approve event'
+            }), 500
+            
+    except Exception as e:
+        logger.error(f"Error approving event: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>/deny', methods=['POST'])
+def deny_event(event_id):
+    """Deny event"""
+    try:
+        data = request.get_json() or {}
+        reason = data.get('reason', 'No reason provided')
+        
+        success = event_manager.deny_event(event_id, reason)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Event denied'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to deny event'
+            }), 500
+            
+    except Exception as e:
+        logger.error(f"Error denying event: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>/retry', methods=['POST'])
+def retry_event(event_id):
+    """Retry failed event"""
+    try:
+        data = request.get_json() or {}
+        new_url = data.get('stream_url')
+        
+        success = event_manager.retry_failed_event(event_id, new_url)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Event reset for retry'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to retry event'
+            }), 500
+            
+    except Exception as e:
+        logger.error(f"Error retrying event: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>/start', methods=['POST'])
+def start_event(event_id):
+    """Manually start event stream"""
+    try:
+        success = event_manager.start_event_stream(event_id)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Stream started'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to start stream'
+            }), 500
+            
+    except Exception as e:
+        logger.error(f"Error starting event: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>/stop', methods=['POST'])
+def stop_event(event_id):
+    """Manually stop event stream"""
+    try:
+        success = event_manager.stop_event_stream(event_id)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Stream stopped'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Failed to stop stream'
+            }), 500
+            
+    except Exception as e:
+        logger.error(f"Error stopping event: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>', methods=['DELETE'])
+def delete_event(event_id):
+    """Delete an event"""
+    try:
+        event = event_manager.events.get(event_id)
+        
+        if not event:
+            return jsonify({
+                'success': False,
+                'error': 'Event not found'
+            }), 404
+        
+        # If event has a stream, optionally delete it from XUI
+        # (For now, just remove from our system)
+        
+        del event_manager.events[event_id]
+        event_manager.save_events()
+        
+        logger.info(f"Deleted event {event_id}")
+        
+        return jsonify({
+            'success': True,
+            'message': 'Event deleted successfully'
+        })
+        
+    except Exception as e:
+        logger.error(f"Error deleting event: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/events/<int:event_id>', methods=['PUT'])
+def update_event(event_id):
+    """Update an event"""
+    try:
+        event = event_manager.events.get(event_id)
+        
+        if not event:
+            return jsonify({
+                'success': False,
+                'error': 'Event not found'
+            }), 404
+        
+        data = request.get_json() or {}
+        
+        # Update allowed fields
+        allowed_fields = ['alternate_sources', 'notes', 'stream_url', 'backup_urls', 
+                         'quality', 'language', 'server_id', 'bouquet_id']
+        
+        for field in allowed_fields:
+            if field in data:
+                setattr(event, field, data[field])
+        
+        event_manager.save_events()
+        logger.info(f"Updated event {event_id}")
+        
+        return jsonify({
+            'success': True,
+            'message': 'Event updated successfully',
+            'event': event.to_dict()
+        })
+        
+    except Exception as e:
+        logger.error(f"Error updating event: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+# ==================== MONITORING ENDPOINTS ====================
+
+@app.route('/api/monitor/live', methods=['GET'])
+def monitor_live():
+    """Monitor all live events"""
+    try:
+        reports = event_manager.monitor_live_events()
+        
+        healthy_count = sum(1 for r in reports if r.get('healthy'))
+        
+        return jsonify({
+            'success': True,
+            'total': len(reports),
+            'healthy': healthy_count,
+            'unhealthy': len(reports) - healthy_count,
+            'reports': reports
+        })
+        
+    except Exception as e:
+        logger.error(f"Error monitoring: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+# ==================== STATS ENDPOINTS ====================
+
+@app.route('/api/stats/summary', methods=['GET'])
+def get_stats_summary():
+    """Get summary statistics"""
+    try:
+        all_events = list(event_manager.events.values())
+        
+        stats = {
+            'total_events': len(all_events),
+            'by_status': {},
+            'by_sport': {},
+            'pending': len(event_manager.get_pending_events()),
+            'live': len(event_manager.get_live_events()),
+            'upcoming_24h': len(event_manager.get_upcoming_events(hours=24))
+        }
+        
+        # Count by status
+        for event in all_events:
+            status = event.status
+            stats['by_status'][status] = stats['by_status'].get(status, 0) + 1
+        
+        # Count by sport
+        for event in all_events:
+            sport = event.sport_type
+            stats['by_sport'][sport] = stats['by_sport'].get(sport, 0) + 1
+        
+        return jsonify({
+            'success': True,
+            'stats': stats
+        })
+        
+    except Exception as e:
+        logger.error(f"Error getting stats: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+# ==================== SYSTEM ENDPOINTS ====================
+
+@app.route('/api/system/health', methods=['GET'])
+def system_health():
+    """Check system health"""
+    try:
+        # Test XUI connection
+        packages = xui_client.get_packages()
+        xui_connected = packages is not None
+        
+        return jsonify({
+            'success': True,
+            'xui_connected': xui_connected,
+            'events_loaded': len(event_manager.events),
+            'timestamp': datetime.now().isoformat()
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/sports', methods=['GET'])
+def get_sports():
+    """Get available sport types"""
+    sports = [
+        {'value': sport.value, 'name': sport.name.title()}
+        for sport in SportType
+    ]
+    
+    return jsonify({
+        'success': True,
+        'sports': sports
+    })
+
+@app.route('/api/servers', methods=['GET'])
+def get_servers():
+    """Get available servers"""
+    try:
+        servers = xui_client.get_servers()
+        return jsonify({
+            'success': True,
+            'servers': servers
+        })
+    except Exception as e:
+        logger.error(f"Error getting servers: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/bouquets', methods=['GET'])
+def get_bouquets():
+    """Get available bouquets"""
+    try:
+        bouquets = xui_client.get_bouquets()
+        return jsonify({
+            'success': True,
+            'bouquets': bouquets
+        })
+    except Exception as e:
+        logger.error(f"Error getting bouquets: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/import/m3u8', methods=['POST'])
+def import_m3u8():
+    """Import events from M3U8 playlist"""
+    try:
+        data = request.get_json() or {}
+        playlist_url = data.get('url')
+        auto_approve = data.get('auto_approve', False)
+        
+        if not playlist_url:
+            return jsonify({
+                'success': False,
+                'error': 'Missing required parameter: url'
+            }), 400
+        
+        # Import using m3u8_importer
+        from m3u8_importer import M3U8EventImporter
+        
+        importer = M3U8EventImporter(api_url='http://localhost:5000/api')
+        results = importer.import_from_url(playlist_url, auto_approve=auto_approve)
+        
+        return jsonify(results)
+        
+    except Exception as e:
+        logger.error(f"Error importing M3U8: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+# ==================== M3U8 PLAYLIST MANAGEMENT ====================
+
+@app.route('/api/playlists', methods=['GET'])
+def get_playlists():
+    """Get all M3U8 playlists"""
+    try:
+        from m3u8_playlist_manager import M3U8PlaylistManager
+        manager = M3U8PlaylistManager()
+        
+        playlists = manager.get_all_playlists()
+        
+        return jsonify({
+            'success': True,
+            'count': len(playlists),
+            'playlists': [p.to_dict() for p in playlists]
+        })
+    except Exception as e:
+        logger.error(f"Error getting playlists: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/playlists', methods=['POST'])
+def create_playlist():
+    """Create new M3U8 playlist"""
+    try:
+        data = request.get_json()
+        
+        if not data.get('name') or not data.get('url'):
+            return jsonify({
+                'success': False,
+                'error': 'Missing required fields: name, url'
+            }), 400
+        
+        from m3u8_playlist_manager import M3U8PlaylistManager
+        manager = M3U8PlaylistManager()
+        
+        playlist = manager.add_playlist(
+            name=data['name'],
+            url=data['url'],
+            enabled=data.get('enabled', True),
+            auto_import=data.get('auto_import', False),
+            auto_approve=data.get('auto_approve', False),
+            import_time=data.get('import_time', '06:00'),
+            notes=data.get('notes', '')
+        )
+        
+        return jsonify({
+            'success': True,
+            'playlist': playlist.to_dict(),
+            'message': 'Playlist created successfully'
+        }), 201
+        
+    except Exception as e:
+        logger.error(f"Error creating playlist: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/playlists/<int:playlist_id>', methods=['GET'])
+def get_playlist(playlist_id):
+    """Get specific playlist"""
+    try:
+        from m3u8_playlist_manager import M3U8PlaylistManager
+        manager = M3U8PlaylistManager()
+        
+        playlist = manager.get_playlist(playlist_id)
+        
+        if not playlist:
+            return jsonify({
+                'success': False,
+                'error': 'Playlist not found'
+            }), 404
+        
+        return jsonify({
+            'success': True,
+            'playlist': playlist.to_dict()
+        })
+    except Exception as e:
+        logger.error(f"Error getting playlist: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/playlists/<int:playlist_id>', methods=['PUT'])
+def update_playlist(playlist_id):
+    """Update playlist"""
+    try:
+        data = request.get_json()
+        
+        from m3u8_playlist_manager import M3U8PlaylistManager
+        manager = M3U8PlaylistManager()
+        
+        success = manager.update_playlist(playlist_id, **data)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Playlist updated successfully'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Playlist not found'
+            }), 404
+            
+    except Exception as e:
+        logger.error(f"Error updating playlist: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/playlists/<int:playlist_id>', methods=['DELETE'])
+def delete_playlist(playlist_id):
+    """Delete playlist"""
+    try:
+        from m3u8_playlist_manager import M3U8PlaylistManager
+        manager = M3U8PlaylistManager()
+        
+        success = manager.delete_playlist(playlist_id)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Playlist deleted successfully'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'error': 'Playlist not found'
+            }), 404
+            
+    except Exception as e:
+        logger.error(f"Error deleting playlist: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+@app.route('/api/playlists/<int:playlist_id>/import', methods=['POST'])
+def import_from_playlist(playlist_id):
+    """Import events from specific playlist"""
+    try:
+        from m3u8_playlist_manager import M3U8PlaylistManager
+        from m3u8_importer import M3U8EventImporter
+        
+        manager = M3U8PlaylistManager()
+        playlist = manager.get_playlist(playlist_id)
+        
+        if not playlist:
+            return jsonify({
+                'success': False,
+                'error': 'Playlist not found'
+            }), 404
+        
+        importer = M3U8EventImporter(api_url='http://localhost:5000/api')
+        results = importer.import_from_url(playlist.url, auto_approve=playlist.auto_approve)
+        
+        # Record import
+        if results.get('success'):
+            manager.record_import(playlist_id, results.get('imported', 0))
+        
+        return jsonify(results)
+        
+    except Exception as e:
+        logger.error(f"Error importing from playlist: {str(e)}")
+        return jsonify({
+            'success': False,
+            'error': str(e)
+        }), 500
+
+# ==================== SERVE FRONTEND ====================
+
+@app.route('/')
+def serve_frontend():
+    """Serve frontend index.html"""
+    try:
+        return send_from_directory('static', 'index.html')
+    except Exception as e:
+        logger.error(f"Error serving frontend: {str(e)}")
+        return f"Error loading dashboard. Check that /opt/sports-event-manager/static/index.html exists.<br>Error: {str(e)}", 500
+
+@app.route('/<path:path>')
+def serve_static(path):
+    """Serve static files"""
+    try:
+        return send_from_directory('static', path)
+    except:
+        return "File not found", 404
+
+# ==================== ERROR HANDLERS ====================
+
+@app.errorhandler(404)
+def not_found(error):
+    return jsonify({'success': False, 'error': 'Not found'}), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    logger.error(f"Internal error: {str(error)}")
+    return jsonify({'success': False, 'error': 'Internal server error'}), 500
+
+# ==================== MAIN ====================
+
+if __name__ == '__main__':
+    # Create static directory if it doesn't exist
+    os.makedirs('static', exist_ok=True)
+    
+    logger.info("=" * 60)
+    logger.info("Starting Sports Event Management API")
+    logger.info(f"Events loaded: {len(event_manager.events)}")
+    logger.info(f"Static folder: {os.path.abspath('static')}")
+    logger.info("=" * 60)
+    
+    # Run Flask app
+    app.run(host='0.0.0.0', port=5000, debug=False)

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Event Manager - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --danger: #ff3366;
+            --warning: #ffaa00;
+            --success: #00ff88;
+            --bg-dark: #0a0e1a;
+            --bg-card: #131825;
+            --bg-hover: #1a2030;
+            --text-primary: #ffffff;
+            --text-secondary: #8b92a8;
+            --border: #252d40;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 51, 102, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 170, 0, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 3rem;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--warning) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--warning));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.15);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+            animation: fadeInUp 0.6s ease 0.4s backwards;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: 'Lexend', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            gap: 1.5rem;
+            animation: fadeInUp 0.6s ease 0.6s backwards;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .event-card:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .event-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .event-status::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: inherit;
+            opacity: 0.3;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .status-pending { background: var(--warning); }
+        .status-approved { background: var(--success); }
+        .status-live { background: var(--danger); }
+        .status-finished { background: var(--text-secondary); }
+        .status-denied { background: var(--danger); }
+        .status-error { background: var(--danger); }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .event-sport {
+            background: var(--bg-hover);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .event-teams {
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Lexend', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            border: none;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.4);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            border: none;
+            color: var(--bg-dark);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state h3 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 14, 26, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-family: 'Lexend', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                grid-template-columns: 1fr;
+            }
+
+            .event-actions {
+                width: 100%;
+                justify-content: stretch;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Sports Event Manager</h1>
+            <p class="subtitle">Sistema de gestión automatizada de eventos deportivos</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Pendientes</div>
+                <div class="stat-value" id="stat-pending">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">En Vivo</div>
+                <div class="stat-value" id="stat-live">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Próximos 24h</div>
+                <div class="stat-value" id="stat-upcoming">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Eventos</div>
+                <div class="stat-value" id="stat-total">-</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="pending">Pendientes</button>
+            <button class="tab" data-tab="live">En Vivo</button>
+            <button class="tab" data-tab="upcoming">Próximos</button>
+            <button class="tab" data-tab="all">Todos</button>
+        </div>
+
+        <!-- Events -->
+        <div class="events-grid" id="events-container">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Cargando eventos...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deny Modal -->
+    <div class="modal" id="deny-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Denegar Evento</h2>
+                <p class="subtitle">Proporciona una razón para denegar este evento</p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Razón</label>
+                    <textarea id="deny-reason" placeholder="Ej: URL inválida, evento duplicado, etc."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeDenyModal()">Cancelar</button>
+                <button class="btn btn-danger" onclick="confirmDeny()">Denegar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Retry Modal -->
+    <div class="modal" id="retry-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reintentar Evento</h2>
+                <p class="subtitle">Opcional: proporciona una nueva URL</p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nueva URL (opcional)</label>
+                    <input type="text" id="retry-url" placeholder="https://...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeRetryModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="confirmRetry()">Reintentar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin + '/api';
+        let currentEventId = null;
+        let currentTab = 'pending';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadEvents();
+            setupTabs();
+            
+            // Refresh every 30 seconds
+            setInterval(() => {
+                loadStats();
+                loadEvents();
+            }, 30000);
+        });
+
+        // Setup tabs
+        function setupTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentTab = tab.dataset.tab;
+                    loadEvents();
+                });
+            });
+        }
+
+        // Load stats
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_URL}/stats/summary`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('stat-pending').textContent = data.stats.pending;
+                    document.getElementById('stat-live').textContent = data.stats.live;
+                    document.getElementById('stat-upcoming').textContent = data.stats.upcoming_24h;
+                    document.getElementById('stat-total').textContent = data.stats.total_events;
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        // Load events
+        async function loadEvents() {
+            const container = document.getElementById('events-container');
+            container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Cargando eventos...</p></div>';
+            
+            try {
+                let endpoint = '';
+                switch (currentTab) {
+                    case 'pending':
+                        endpoint = '/events/pending';
+                        break;
+                    case 'live':
+                        endpoint = '/events/live';
+                        break;
+                    case 'upcoming':
+                        endpoint = '/events/upcoming';
+                        break;
+                    default:
+                        endpoint = '/events';
+                }
+                
+                const response = await fetch(`${API_URL}${endpoint}`);
+                const data = await response.json();
+                
+                if (data.success && data.events.length > 0) {
+                    container.innerHTML = data.events.map(event => renderEvent(event)).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No hay eventos</h3>
+                            <p>No se encontraron eventos en esta categoría</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading events:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error</h3>
+                        <p>No se pudieron cargar los eventos</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Render event card
+        function renderEvent(event) {
+            const eventTime = new Date(event.event_time);
+            const formattedTime = eventTime.toLocaleString('es-MX', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            });
+
+            let actions = '';
+            
+            if (event.status === 'pending') {
+                actions = `
+                    <button class="btn btn-primary btn-small" onclick="approveEvent(${event.id})">
+                        ✓ Aprobar
+                    </button>
+                    <button class="btn btn-danger btn-small" onclick="openDenyModal(${event.id})">
+                        ✗ Denegar
+                    </button>
+                    <button class="btn btn-danger btn-small" onclick="deleteEvent(${event.id})" style="background: #ff3366;">
+                        🗑
+                    </button>
+                `;
+            } else if (event.status === 'approved') {
+                actions = `
+                    <button class="btn btn-primary btn-small" onclick="startEvent(${event.id})">
+                        ▶ Iniciar
+                    </button>
+                    <button class="btn btn-danger btn-small" onclick="deleteEvent(${event.id})">
+                        🗑 Eliminar
+                    </button>
+                `;
+            } else if (event.status === 'live') {
+                actions = `
+                    <button class="btn btn-danger btn-small" onclick="stopEvent(${event.id})">
+                        ■ Detener
+                    </button>
+                    <button class="btn btn-danger btn-small" onclick="deleteEvent(${event.id})">
+                        🗑 Eliminar
+                    </button>
+                `;
+            } else if (event.status === 'error' || event.status === 'denied') {
+                actions = `
+                    <button class="btn btn-warning btn-small" onclick="openRetryModal(${event.id})">
+                        ↻ Reintentar
+                    </button>
+                    <button class="btn btn-danger btn-small" onclick="deleteEvent(${event.id})">
+                        🗑 Eliminar
+                    </button>
+                `;
+            } else if (event.status === 'finished') {
+                actions = `
+                    <button class="btn btn-danger btn-small" onclick="deleteEvent(${event.id})">
+                        🗑 Eliminar
+                    </button>
+                `;
+            } else {
+                // Default for any other status
+                actions = `
+                    <button class="btn btn-danger btn-small" onclick="deleteEvent(${event.id})">
+                        🗑 Eliminar
+                    </button>
+                `;
+            }
+
+            return `
+                <div class="event-card">
+                    <div class="event-status status-${event.status}"></div>
+                    <div class="event-info">
+                        <div class="event-header">
+                            <div class="event-title">${event.title || 'Sin título'}</div>
+                            <div class="event-sport">${event.sport_type}</div>
+                        </div>
+                        <div class="event-teams">${event.team_home} vs ${event.team_away}</div>
+                        <div class="event-meta">
+                            <span>🏆 ${event.league || 'Liga'}</span>
+                            <span>📅 ${formattedTime}</span>
+                            <span>🎥 ${event.quality}</span>
+                        </div>
+                    </div>
+                    <div class="event-actions">
+                        ${actions}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event actions
+        async function approveEvent(eventId) {
+            try {
+                const response = await fetch(`${API_URL}/events/${eventId}/approve`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ approved_by: 'admin' })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Evento aprobado correctamente');
+                    loadStats();
+                    loadEvents();
+                } else {
+                    alert('✗ Error al aprobar evento: ' + data.error);
+                }
+            } catch (error) {
+                alert('✗ Error al aprobar evento');
+                console.error(error);
+            }
+        }
+
+        async function startEvent(eventId) {
+            try {
+                const response = await fetch(`${API_URL}/events/${eventId}/start`, {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Stream iniciado correctamente');
+                    loadStats();
+                    loadEvents();
+                } else {
+                    alert('✗ Error al iniciar stream: ' + data.error);
+                }
+            } catch (error) {
+                alert('✗ Error al iniciar stream');
+                console.error(error);
+            }
+        }
+
+        async function stopEvent(eventId) {
+            try {
+                const response = await fetch(`${API_URL}/events/${eventId}/stop`, {
+                    method: 'POST'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Stream detenido correctamente');
+                    loadStats();
+                    loadEvents();
+                } else {
+                    alert('✗ Error al detener stream: ' + data.error);
+                }
+            } catch (error) {
+                alert('✗ Error al detener stream');
+                console.error(error);
+            }
+        }
+
+        // Deny modal
+        function openDenyModal(eventId) {
+            currentEventId = eventId;
+            document.getElementById('deny-modal').classList.add('active');
+        }
+
+        function closeDenyModal() {
+            currentEventId = null;
+            document.getElementById('deny-reason').value = '';
+            document.getElementById('deny-modal').classList.remove('active');
+        }
+
+        async function confirmDeny() {
+            const reason = document.getElementById('deny-reason').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/events/${currentEventId}/deny`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reason })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Evento denegado');
+                    closeDenyModal();
+                    loadStats();
+                    loadEvents();
+                } else {
+                    alert('✗ Error al denegar evento: ' + data.error);
+                }
+            } catch (error) {
+                alert('✗ Error al denegar evento');
+                console.error(error);
+            }
+        }
+
+        // Retry modal
+        function openRetryModal(eventId) {
+            currentEventId = eventId;
+            document.getElementById('retry-modal').classList.add('active');
+        }
+
+        function closeRetryModal() {
+            currentEventId = null;
+            document.getElementById('retry-url').value = '';
+            document.getElementById('retry-modal').classList.remove('active');
+        }
+
+        async function confirmRetry() {
+            const newUrl = document.getElementById('retry-url').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/events/${currentEventId}/retry`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ stream_url: newUrl || undefined })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Evento preparado para reintentar');
+                    closeRetryModal();
+                    loadStats();
+                    loadEvents();
+                } else {
+                    alert('✗ Error al reintentar evento: ' + data.error);
+                }
+            } catch (error) {
+                alert('✗ Error al reintentar evento');
+                console.error(error);
+            }
+        }
+        
+        // Delete event
+        async function deleteEvent(eventId) {
+            if (!confirm('¿Estás seguro de eliminar este evento?')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/events/${eventId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert('✓ Evento eliminado');
+                    loadStats();
+                    loadEvents();
+                } else {
+                    alert('✗ Error al eliminar: ' + data.error);
+                }
+            } catch (error) {
+                alert('✗ Error al eliminar evento');
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

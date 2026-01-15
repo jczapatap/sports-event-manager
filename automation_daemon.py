@@ -80,9 +80,16 @@ class EventAutomationDaemon:
     def cleanup_finished_events(self):
         """Clean up old finished events"""
         try:
-            self.logger.info("Cleaning up finished events...")
-            # Implement cleanup logic
-            # For example, archive events older than 7 days
+            self.logger.info("Cleaning up old finished events...")
+            
+            # Clean up events older than 7 days
+            deleted_count = self.manager.cleanup_old_events(days_old=7)
+            
+            if deleted_count > 0:
+                self.logger.info(f"✓ Cleaned up {deleted_count} old events")
+            else:
+                self.logger.info("No old events to clean up")
+                
         except Exception as e:
             self.logger.error(f"Error in cleanup: {str(e)}")
     

@@ -68,6 +68,11 @@ def main():
     # Notes
     notes = get_input("Notas adicionales (opcional)", "")
     
+    # Server and Bouquet (optional)
+    print("\n--- CONFIGURACIÓN AVANZADA (Opcional) ---")
+    server_id = get_input("Server ID (Enter para omitir)", "")
+    bouquet_id = get_input("Bouquet ID (Enter para omitir)", "")
+    
     # Build event
     event = {
         "title": title,
@@ -82,6 +87,12 @@ def main():
         "language": language,
         "notes": notes
     }
+    
+    # Add optional fields
+    if server_id:
+        event["server_id"] = int(server_id)
+    if bouquet_id:
+        event["bouquet_id"] = int(bouquet_id)
     
     # Confirm
     print("\n" + "=" * 60)
